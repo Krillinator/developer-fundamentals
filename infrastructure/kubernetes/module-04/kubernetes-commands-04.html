@@ -1,0 +1,905 @@
+<!DOCTYPE html> <html lang="en-gb"><head>
+<title>Kubernetes - Commands 04</title>
+<base href="../../..">
+<meta name="pathname" content="infrastructure/kubernetes/module-04/kubernetes-commands-04.html">
+<meta name="description" content="Cheatsheets - Kubernetes - Commands 04">
+<meta property="og:title" content="Kubernetes - Commands 04">
+<meta property="og:description" content="Cheatsheets - Kubernetes - Commands 04">
+<meta property="og:type" content="website">
+<meta property="og:url" content="infrastructure/kubernetes/module-04/kubernetes-commands-04.html">
+<meta property="og:image" content="undefined">
+<meta charset="UTF-8"><meta property="og:site_name" content="Cheatsheets"><meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, minimum-scale=1.0, maximum-scale=5.0"><link rel="alternate" type="application/rss+xml" title="RSS Feed" href="site-lib/rss.xml"><script async="" id="webpage-script" src="site-lib/scripts/webpage.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-wasm-script" src="site-lib/scripts/graph-wasm.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><script async="" id="graph-render-worker-script" src="site-lib/scripts/graph-render-worker.js" onload="this.onload=null;this.setAttribute(&quot;loaded&quot;, &quot;true&quot;)"></script><link rel="icon" href="site-lib/media/favicon.png"><link rel="stylesheet" href="site-lib/styles/obsidian.css"><link rel="preload" href="site-lib/styles/other-plugins.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/other-plugins.css"></noscript><link rel="preload" href="site-lib/styles/global-variable-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/global-variable-styles.css"></noscript><link rel="preload" href="site-lib/styles/supported-plugins.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/supported-plugins.css"></noscript><link rel="preload" href="site-lib/styles/main-styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="site-lib/styles/main-styles.css"></noscript><style>body{--line-width:40em;--line-width-adaptive:40em;--file-line-width:40em;--sidebar-width:min(20em, 80vw);--collapse-arrow-size:11px;--tree-vertical-spacing:1.3em;--sidebar-margin:12px}:root{background-color:#202124}.sidebar{height:100%;font-size:14px;z-index:10;min-width:calc(var(--sidebar-width) + var(--divider-width-hover));max-width:calc(var(--sidebar-width) + var(--divider-width-hover));position:relative;overflow:hidden;overflow:clip;transition:min-width ease-in-out,max-width ease-in-out;transition-duration:.2s;contain:size}#left-sidebar{left:0}#right-sidebar{right:0}.sidebar.is-collapsed{min-width:0;max-width:0}.sidebar.floating{position:absolute}.sidebar .leaf-content{height:100%;min-width:calc(var(--sidebar-width) - var(--divider-width-hover));top:0;padding:var(--sidebar-margin);padding-top:4em;line-height:var(--line-height-tight);background-color:var(--background-secondary);transition:background-color,border-right,border-left,box-shadow;transition-duration:var(--color-fade-speed);transition-timing-function:ease-in-out;position:absolute;display:flex;flex-direction:column}.sidebar:not(.is-collapsed) .leaf-content{min-width:calc(max(100%,var(--sidebar-width)) - 3px);max-width:calc(max(100%,var(--sidebar-width)) - 3px)}#left-sidebar-content{left:0;border-top-right-radius:var(--radius-l);border-bottom-right-radius:var(--radius-l)}#right-sidebar-content{right:0;border-top-left-radius:var(--radius-l);border-bottom-left-radius:var(--radius-l)}.sidebar #left-sidebar-content,.sidebar #right-sidebar-content{contain:none!important;container-type:normal!important;animation:none!important}.sidebar:has(.leaf-content:empty):has(.topbar-content:empty){display:none}.sidebar-topbar{height:calc(2.3em + 2 * var(--sidebar-margin));width:var(--sidebar-width);padding:var(--sidebar-margin);z-index:1;position:fixed;display:flex;align-items:center;transition:width ease-in-out;transition-duration:inherit}.sidebar.is-collapsed .sidebar-topbar{width:calc(2.3em + var(--sidebar-margin) * 2)}.sidebar .sidebar-topbar.is-collapsed{width:0}#left-sidebar .sidebar-topbar{left:0;flex-direction:row;border-top-right-radius:var(--radius-l)}#right-sidebar .sidebar-topbar{right:0;flex-direction:row-reverse;border-top-left-radius:var(--radius-l)}#left-sidebar .topbar-content{margin-right:calc(2.3em + var(--sidebar-margin));flex-direction:row}#right-sidebar .topbar-content{margin-left:calc(2.3em + var(--sidebar-margin));flex-direction:row-reverse}.topbar-content{overflow:hidden visible;overflow:clip visible;width:100%;height:100%;display:flex;align-items:center;transition:inherit}.sidebar.is-collapsed .topbar-content{width:0;transition:inherit}.clickable-icon.sidebar-collapse-icon{background-color:transparent;color:var(--icon-color-focused);padding:2px!important;margin:0!important;height:100%!important;width:2.3em!important;margin-inline:0.14em!important;position:absolute}#left-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);right:var(--sidebar-margin)}#right-sidebar .clickable-icon.sidebar-collapse-icon{transform:rotateY(180deg);left:var(--sidebar-margin)}.clickable-icon.sidebar-collapse-icon svg.svg-icon{width:100%;height:100%}.feature-title{margin-left:1px;text-transform:uppercase;letter-spacing:.06em;margin-top:.75em;margin-bottom:.75em}.feature-header{display:flex;align-items:center;padding-top:0;font-size:1em;padding-left:0}body.floating-sidebars .sidebar{position:absolute}body{transition:background-color var(--color-fade-speed) ease-in-out}#navbar:not(:empty){display:flex;align-items:center;justify-content:space-between;padding:.5em 1em;width:100%}#main{display:flex;flex-direction:column;height:100%;width:100%;align-items:stretch;justify-content:center}#main-horizontal{display:flex;flex-direction:row;flex-grow:1;width:100%;align-items:stretch;justify-content:center}#center-content{flex-basis:100%;max-width:100%;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;transition:opacity .2s ease-in-out;contain:inline-size}.hide{opacity:0!important;transition:opacity .2s ease-in-out;pointer-events:none}#center-content>.obsidian-document{padding-left:2em;padding-right:1em;margin-bottom:0;width:100%;width:-webkit-fill-available;width:-moz-available;width:fill-available;transition:background-color var(--color-fade-speed) ease-in-out;border-top-right-radius:var(--window-radius,var(--radius-m));border-top-left-radius:var(--window-radius,var(--radius-m));overflow-x:hidden!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;contain:inline-size}body #center-content>.obsidian-document>.markdown-preview-sizer{padding-bottom:80vh;width:100%;max-width:var(--line-width);flex-basis:var(--line-width);transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document>div{width:100%!important;transition:background-color var(--color-fade-speed) ease-in-out;contain:inline-size}#center-content>.obsidian-document:not([data-type=markdown]).embed{display:flex;padding:1em;height:100%;width:100%;align-items:center;justify-content:center}#center-content>.obsidian-document:not([data-type=markdown]).embed>*{max-width:100%;max-height:100%;object-fit:contain}:not(h1,h2,h3,h4,h5,h6,li):has(> :is(.math,table)){overflow-x:auto!important}#center-content>.obsidian-document:not([data-type=markdown]){overflow-x:auto;contain:content;padding:0;margin:0;height:100%}.obsidian-document[data-type=attachment]{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;width:100%}.obsidian-document[data-type=attachment]>*{outline:0;border:none;box-shadow:none}.obsidian-document[data-type=attachment] :is(img){max-width:90%;max-height:90%;object-fit:contain}.obsidian-document[data-type=attachment]>:is(audio){width:100%;max-width:min(90%,var(--line-width))}.obsidian-document[data-type=attachment]>:is(embed,iframe,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}.canvas-wrapper>:is(.header,.footer){z-index:100;position:absolute;display:flex;justify-content:center;flex-direction:column;width:100%;align-items:center}.scroll-highlight{position:absolute;width:100%;height:100%;pointer-events:none;z-index:1000;background-color:hsla(var(--color-accent-hsl),.25);opacity:0;padding:1em;inset:50%;translate:-50% -50%;border-radius:var(--radius-s)}</style><script defer="">async function loadIncludes(){let e=document.querySelectorAll("link[itemprop='include']");for(const t of e){let e=t.getAttribute("href");try{let o="";if(e.startsWith("https:")||e.startsWith("http:")||"file:"!=window.location.protocol){const n=await fetch(e);if(!n.ok){console.log("Could not include file: "+e),t?.remove();continue}o=await n.text()}else{const t=document.getElementById(btoa(encodeURI(e)));if(t){const e=JSON.parse(decodeURI(atob(t.getAttribute("value")??"")));o=e?.data??""}}let n=document.createRange().createContextualFragment(o);t.before(n),t.remove(),console.log("Included text: "+o),console.log("Included file: "+e)}catch(o){t?.remove(),console.log("Could not include file: "+e,o);continue}}}document.addEventListener("DOMContentLoaded",(()=>{loadIncludes()}));let isFileProtocol="file:"==location.protocol;function waitLoadScripts(e,t){let o=e.map((e=>document.getElementById(e+"-script")));!function e(n){let l=o[n],c=n+1;l?(l&&"true"!=l.getAttribute("loaded")||n<o.length&&e(c),n<o.length&&l.addEventListener("load",(()=>e(c)))):n<o.length?e(c):t()}(0)}</script></head><body class="publish css-settings-manager show-inline-title show-ribbon is-focused"><script defer="">let theme=localStorage.getItem("theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");"dark"==theme?(document.body.classList.add("theme-dark"),document.body.classList.remove("theme-light")):(document.body.classList.add("theme-light"),document.body.classList.remove("theme-dark")),window.innerWidth<480?document.body.classList.add("is-phone"):window.innerWidth<768?document.body.classList.add("is-tablet"):window.innerWidth<1024?document.body.classList.add("is-small-screen"):document.body.classList.add("is-large-screen")</script><div class="parsed-feature-container" style="display: contents;"><link itemprop="include" href="site-lib/html/custom-head-content-content.html"></div><div id="main"><div id="navbar"></div><div id="main-horizontal"><div id="left-content" class="leaf" style="--sidebar-width: var(--sidebar-width-left);"><div id="left-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><div id="search-container"><div id="search-wrapper"><input enterkeyhint="search" type="search" spellcheck="false" placeholder="Search..."><div aria-label="Clear search" id="search-clear-button"></div></div></div></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="left-sidebar-content" class="leaf-content"><link itemprop="include" href="site-lib/html/file-tree-content.html"></div></div><script defer="">let ls = document.querySelector("#left-sidebar"); ls.classList.toggle("is-collapsed", window.innerWidth < 768); ls.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-left-width"));</script></div></div><div id="center-content" class="leaf"><div class="obsidian-document markdown-preview-view markdown-rendered node-insert-event is-readable-line-width allow-fold-headings allow-fold-lists show-indentation-guide show-properties" data-type="markdown"><style id="MJX-CHTML-styles"></style><pre class="frontmatter language-yaml" style="display: none;"><code class="language-yaml is-loaded"><span class="token key atrule">icon</span><span class="token punctuation">:</span> LiTerminal</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre><div class="markdown-preview-sizer markdown-preview-section"><div class="header"><h1 class="page-title heading inline-title" id="Kubernetes_-_Commands_04_0"><div id="webpage-icon"><span class="cm-iconize-icon" aria-label="LiTerminal" data-icon="LiTerminal" aria-hidden="true" style="display: inline-flex; transform: translateY(13%);"><svg xmlns="http://www.w3.org/2000/svg" width="16px" height="16px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-terminal"><path d="M12 19h8"></path><path d="m4 17 6-6-6-6"></path></svg></span></div>Kubernetes - Commands 04</h1><div class="data-bar"></div></div><div class="markdown-preview-pusher" style="width: 1px; height: 0.1px; margin-bottom: 0px;"></div><div class="el-h1"><h1 data-heading="Table of Contents" dir="auto" class="heading" id="Table_of_Contents_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Table of Contents</h1></div><div class="el-ul"><ul class="has-list-bullet">
+<li data-line="0" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Connecting_to_OpenShift_0" data-href="#Connecting to OpenShift" target="_self" rel="noopener nofollow">Connecting to OpenShift</a></li>
+<li data-line="1" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Cluster_Information_0" data-href="#Cluster Information" target="_self" rel="noopener nofollow">Cluster Information</a></li>
+<li data-line="2" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Projects_&amp;_Namespaces_0" data-href="#Projects &amp; Namespaces" target="_self" rel="noopener nofollow">Projects &amp; Namespaces</a></li>
+<li data-line="3" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Pods_0" data-href="#Pods" target="_self" rel="noopener nofollow">Pods</a></li>
+<li data-line="4" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Deployments_&amp;_ReplicaSets_0" data-href="#Deployments &amp; ReplicaSets" target="_self" rel="noopener nofollow">Deployments &amp; ReplicaSets</a></li>
+<li data-line="5" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Services_&amp;_Routes_0" data-href="#Services &amp; Routes" target="_self" rel="noopener nofollow">Services &amp; Routes</a></li>
+<li data-line="6" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#ConfigMaps_&amp;_Secrets_0" data-href="#ConfigMaps &amp; Secrets" target="_self" rel="noopener nofollow">ConfigMaps &amp; Secrets</a></li>
+<li data-line="7" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Storage_&amp;_Volumes_0" data-href="#Storage &amp; Volumes" target="_self" rel="noopener nofollow">Storage &amp; Volumes</a></li>
+<li data-line="8" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Resource_Management_&amp;_Autoscaling_0" data-href="#Resource Management &amp; Autoscaling" target="_self" rel="noopener nofollow">Resource Management &amp; Autoscaling</a></li>
+<li data-line="9" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Operators_0" data-href="#Operators" target="_self" rel="noopener nofollow">Operators</a></li>
+<li data-line="10" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Istio_&amp;_Service_Mesh_0" data-href="#Istio &amp; Service Mesh" target="_self" rel="noopener nofollow">Istio &amp; Service Mesh</a></li>
+<li data-line="11" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Working_with_YAML_Files_0" data-href="#Working with YAML Files" target="_self" rel="noopener nofollow">Working with YAML Files</a></li>
+<li data-line="12" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Permissions_&amp;_Access_Control_0" data-href="#Permissions &amp; Access Control" target="_self" rel="noopener nofollow">Permissions &amp; Access Control</a></li>
+<li data-line="13" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Getting_Help_0" data-href="#Getting Help" target="_self" rel="noopener nofollow">Getting Help</a></li>
+<li data-line="14" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Quick_OpenShift_Troubleshooting_0" data-href="#Quick OpenShift Troubleshooting" target="_self" rel="noopener nofollow">Quick OpenShift Troubleshooting</a></li>
+<li data-line="15" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Useful_CLI_Options_0" data-href="#Useful CLI Options" target="_self" rel="noopener nofollow">Useful CLI Options</a></li>
+<li data-line="16" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Common_Resource_Abbreviations_0" data-href="#Common Resource Abbreviations" target="_self" rel="noopener nofollow">Common Resource Abbreviations</a></li>
+<li data-line="17" dir="auto"><span class="list-bullet"></span><a class="internal-link" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Further_Reading_0" data-href="#Further Reading" target="_self" rel="noopener nofollow">Further Reading</a></li>
+</ul></div><div class="el-hr"><hr></div><div class="el-h1"><h1 data-heading="OpenShift Command Reference" dir="auto" class="heading" id="OpenShift_Command_Reference_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>OpenShift Command Reference</h1></div><div class="el-p"><p dir="auto">A quick reference for commonly used OpenShift and <code>oc</code> commands covered throughout the OpenShift modules.</p></div><div class="el-p"><p dir="auto">The OpenShift CLI (<code>oc</code>) builds on the Kubernetes CLI (<code>kubectl</code>). Most Kubernetes commands work the same way, but <code>oc</code> introduces additional commands for OpenShift-specific resources and functionality.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Connecting to OpenShift" dir="auto" class="heading" id="Connecting_to_OpenShift_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Connecting to OpenShift</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc login &lt;server&gt;</code></td>
+<td dir="ltr">Connect to an OpenShift cluster</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc login --token=&lt;token&gt; --server=&lt;server&gt;</code></td>
+<td dir="ltr">Authenticate using an access token</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc logout</code></td>
+<td dir="ltr">Log out of the current session</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc whoami</code></td>
+<td dir="ltr">Display the currently authenticated user</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc whoami --show-server</code></td>
+<td dir="ltr">Display the current API Server address</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc status</code></td>
+<td dir="ltr">Display an overview of the current project</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">The login command can be retrieved from the OpenShift web console by selecting <strong>Copy login command</strong>.</p></div><div class="el-div"><div class="callout" data-callout="note" data-callout-fold="" data-callout-metadata=""><div class="callout-title" dir="auto"><div class="callout-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg></div><div class="callout-title-inner">Note</div></div><div class="callout-content">
+<p dir="auto">Authentication tokens are sensitive. Avoid sharing them or including them in Git repositories.</p>
+</div></div></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Cluster Information" dir="auto" class="heading" id="Cluster_Information_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Cluster Information</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc version</code></td>
+<td dir="ltr">Display client and server version information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc cluster-info</code></td>
+<td dir="ltr">Display information about the cluster</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc config current-context</code></td>
+<td dir="ltr">Display the currently selected context</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc config get-contexts</code></td>
+<td dir="ltr">List available contexts</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc config use-context &lt;context&gt;</code></td>
+<td dir="ltr">Switch to another context</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc api-resources</code></td>
+<td dir="ltr">List available resource types</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc api-versions</code></td>
+<td dir="ltr">List supported API versions</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get nodes</code></td>
+<td dir="ltr">List Nodes within the cluster</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Some cluster-wide resources may be restricted depending on the permissions associated with the authenticated user.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Projects &amp; Namespaces" dir="auto" class="heading" id="Projects_&amp;_Namespaces_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Projects &amp; Namespaces</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc projects</code></td>
+<td dir="ltr">List accessible OpenShift projects</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc project</code></td>
+<td dir="ltr">Display the currently selected project</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc project &lt;name&gt;</code></td>
+<td dir="ltr">Switch to another project</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc new-project &lt;name&gt;</code></td>
+<td dir="ltr">Create a new OpenShift project</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get namespaces</code></td>
+<td dir="ltr">List accessible namespaces</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get all</code></td>
+<td dir="ltr">List common resources within the current project</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc project PROJECT-NAME-dev
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">An OpenShift Project builds on the Kubernetes Namespace concept by introducing additional project management and access control functionality.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Pods" dir="auto" class="heading" id="Pods_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Pods</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc get pods</code></td>
+<td dir="ltr">List Pods</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get pods -o wide</code></td>
+<td dir="ltr">Display additional Pod information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get pods -A</code></td>
+<td dir="ltr">List Pods across accessible namespaces</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get pods -w</code></td>
+<td dir="ltr">Watch Pods for changes</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe pod &lt;name&gt;</code></td>
+<td dir="ltr">Display detailed Pod information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc logs &lt;pod-name&gt;</code></td>
+<td dir="ltr">Display container logs</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc logs &lt;pod-name&gt; --previous</code></td>
+<td dir="ltr">Display logs from the previous container instance</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc logs -f &lt;pod-name&gt;</code></td>
+<td dir="ltr">Continuously follow container logs</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc exec -it &lt;pod-name&gt; -- sh</code></td>
+<td dir="ltr">Open an interactive shell inside a container</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc rsh &lt;pod-name&gt;</code></td>
+<td dir="ltr">Open a remote shell inside a container</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc delete pod &lt;name&gt;</code></td>
+<td dir="ltr">Delete a Pod</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc rsh app-one-xxxxxxxx-xxxxx
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">This provides access to the container's environment, allowing files, mounted Volumes, and application configuration to be investigated.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Deployments &amp; ReplicaSets" dir="auto" class="heading" id="Deployments_&amp;_ReplicaSets_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Deployments &amp; ReplicaSets</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc get deployments</code></td>
+<td dir="ltr">List Deployments</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get replicasets</code></td>
+<td dir="ltr">List ReplicaSets</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe deployment &lt;name&gt;</code></td>
+<td dir="ltr">Display detailed Deployment information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc scale deployment &lt;name&gt; --replicas=3</code></td>
+<td dir="ltr">Change the desired replica count</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc rollout restart deployment/&lt;name&gt;</code></td>
+<td dir="ltr">Restart a Deployment's Pods</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc rollout status deployment/&lt;name&gt;</code></td>
+<td dir="ltr">Monitor the progress of a rollout</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc rollout history deployment/&lt;name&gt;</code></td>
+<td dir="ltr">Display rollout history</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc rollout undo deployment/&lt;name&gt;</code></td>
+<td dir="ltr">Roll back to a previous revision</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc delete deployment &lt;name&gt;</code></td>
+<td dir="ltr">Delete a Deployment</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc scale deployment app-one <span class="token parameter variable">--replicas</span><span class="token operator">=</span><span class="token number">3</span>
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">The Deployment and ReplicaSet controllers work towards maintaining the desired number of Pods.</p></div><div class="el-p"><p dir="auto">If another controller, such as an HPA or Operator, manages the replica count, manual changes may be overwritten.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Services &amp; Routes" dir="auto" class="heading" id="Services_&amp;_Routes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Services &amp; Routes</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc get services</code></td>
+<td dir="ltr">List Services</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe service &lt;name&gt;</code></td>
+<td dir="ltr">Display detailed Service information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get endpointslices</code></td>
+<td dir="ltr">List network endpoints associated with Services</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get routes</code></td>
+<td dir="ltr">List OpenShift Routes</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe route &lt;name&gt;</code></td>
+<td dir="ltr">Display detailed Route information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc expose service &lt;name&gt;</code></td>
+<td dir="ltr">Create a Route for an existing Service</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc port-forward service/&lt;name&gt; 8080:5000</code></td>
+<td dir="ltr">Provide temporary local access to a Service</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc delete route &lt;name&gt;</code></td>
+<td dir="ltr">Delete a Route</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc expose <span class="token function">service</span> app-one
+oc get routes
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">While a Kubernetes Service provides stable network access to an application, an OpenShift Route allows external HTTP or HTTPS traffic to reach that Service.</p></div><div class="el-p"><p dir="auto"><span class="internal-embed is-loaded file-embed mod-empty-attachment" src=".html" alt="openshift-route-service-pod-diagram.png" target="_self">“openshift-route-service-pod-diagram.png” could not be found.</span></p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="ConfigMaps &amp; Secrets" dir="auto" class="heading" id="ConfigMaps_&amp;_Secrets_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>ConfigMaps &amp; Secrets</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc get configmaps</code></td>
+<td dir="ltr">List ConfigMaps</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe configmap &lt;name&gt;</code></td>
+<td dir="ltr">Display ConfigMap information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get secrets</code></td>
+<td dir="ltr">List Secrets</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe secret &lt;name&gt;</code></td>
+<td dir="ltr">Display Secret metadata and key information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc create configmap &lt;name&gt; --from-literal=MESSAGE=Hello</code></td>
+<td dir="ltr">Create a ConfigMap containing a key-value pair</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc create secret generic &lt;name&gt; --from-literal=API_KEY=example</code></td>
+<td dir="ltr">Create a Secret containing a key-value pair</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc set env deployment/&lt;name&gt; --from=configmap/&lt;name&gt;</code></td>
+<td dir="ltr">Configure environment variables from a ConfigMap</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc set env deployment/&lt;name&gt; --from=secret/&lt;name&gt;</code></td>
+<td dir="ltr">Configure environment variables from a Secret</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">ConfigMaps and Secrets separate application configuration from the container image. Their values can be introduced through environment variables or mounted as files using Volumes.</p></div><div class="el-div"><div class="callout" data-callout="note" data-callout-fold="" data-callout-metadata=""><div class="callout-title" dir="auto"><div class="callout-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg></div><div class="callout-title-inner">Note</div></div><div class="callout-content">
+<p dir="auto">Secret values are not automatically encrypted simply because they're stored in a Secret. Avoid exposing sensitive values in terminal output, command history, or configuration files.</p>
+</div></div></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Storage &amp; Volumes" dir="auto" class="heading" id="Storage_&amp;_Volumes_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Storage &amp; Volumes</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc get pv</code></td>
+<td dir="ltr">List accessible PersistentVolumes</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get pvc</code></td>
+<td dir="ltr">List PersistentVolumeClaims</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get storageclasses</code></td>
+<td dir="ltr">List available StorageClasses</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe pvc &lt;name&gt;</code></td>
+<td dir="ltr">Display detailed information about a storage claim</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe pod &lt;name&gt;</code></td>
+<td dir="ltr">Inspect Volumes and container mounts</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Volumes such as <code>emptyDir</code> are configured within a Pod specification rather than created as independent resources.</p></div><div class="el-p"><p dir="auto">PersistentVolumeClaims allow applications to request storage that can survive Pod replacement.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Resource Management &amp; Autoscaling" dir="auto" class="heading" id="Resource_Management_&amp;_Autoscaling_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Resource Management &amp; Autoscaling</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc get resourcequota</code></td>
+<td dir="ltr">List ResourceQuotas</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe resourcequota</code></td>
+<td dir="ltr">Display resource quotas and current allocations</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get limitrange</code></td>
+<td dir="ltr">List LimitRanges</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe limitrange</code></td>
+<td dir="ltr">Display resource defaults and constraints</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc adm top pods</code></td>
+<td dir="ltr">Display Pod CPU and memory usage</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc adm top nodes</code></td>
+<td dir="ltr">Display Node CPU and memory usage</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get hpa</code></td>
+<td dir="ltr">List HorizontalPodAutoscalers</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc describe hpa &lt;name&gt;</code></td>
+<td dir="ltr">Display autoscaling configuration and status</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get hpa -w</code></td>
+<td dir="ltr">Watch autoscaling activity</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc describe limitrange
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">A LimitRange can introduce default CPU and memory requests and limits when they haven't been explicitly configured.</p></div><div class="el-p"><p dir="auto">A ResourceQuota restricts the total resources that can be allocated within a namespace, while an HPA adjusts the number of application replicas based on configured metrics.</p></div><div class="el-p"><p dir="auto">The <code>oc adm top</code> commands require an available metrics API and sufficient permissions.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Operators" dir="auto" class="heading" id="Operators_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Operators</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc get operatorgroups</code></td>
+<td dir="ltr">List OperatorGroups</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get packagemanifests</code></td>
+<td dir="ltr">List discoverable Operator packages</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get catalogsources -A</code></td>
+<td dir="ltr">List Operator catalogs</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get subscriptions</code></td>
+<td dir="ltr">List Operator Subscriptions</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get installplans</code></td>
+<td dir="ltr">List Operator installation plans</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get csv</code></td>
+<td dir="ltr">List ClusterServiceVersions</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get crd</code></td>
+<td dir="ltr">List Custom Resource Definitions</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i create operatorgroups</code></td>
+<td dir="ltr">Check permission to create OperatorGroups</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">These resources are associated with Operator Lifecycle Manager (OLM), which manages the installation and lifecycle of Operators distributed through OLM.</p></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc get operatorgroups
+oc auth can-i create operatorgroups
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">An OperatorGroup defines the namespace scope for an Operator installed through classic OLM.</p></div><div class="el-p"><p dir="auto">The Developer Sandbox restricts certain administrative operations, which prevents installing Operators through classic OLM within the project used throughout the course.</p></div><div class="el-h3"><h3 data-heading="Exploring Existing Operators" dir="auto" class="heading" id="Exploring_Existing_Operators_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Exploring Existing Operators</h3></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc api-resources --api-group=workspace.devfile.io</code></td>
+<td dir="ltr">List DevWorkspace resource types</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get devworkspaces</code></td>
+<td dir="ltr">List DevWorkspace resources</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get devworkspaces -o yaml</code></td>
+<td dir="ltr">Inspect DevWorkspace configurations</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get deployment &lt;name&gt; -o yaml</code></td>
+<td dir="ltr">Inspect a Deployment and its owner references</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">The OpenShift Web Terminal is an example of functionality managed through an existing Operator.</p></div><div class="el-p"><p dir="auto">Inspecting the <code>ownerReferences</code> field of a resource can help identify which resource owns it.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Istio &amp; Service Mesh" dir="auto" class="heading" id="Istio_&amp;_Service_Mesh_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Istio &amp; Service Mesh</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc api-resources --api-group=networking.istio.io</code></td>
+<td dir="ltr">List Istio networking resource types</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get istios -A</code></td>
+<td dir="ltr">List Istio instances managed through the Sail Operator API</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get servicemeshcontrolplanes -A</code></td>
+<td dir="ltr">List older OpenShift Service Mesh control planes</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get virtualservices</code></td>
+<td dir="ltr">List VirtualServices</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get destinationrules</code></td>
+<td dir="ltr">List DestinationRules</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get gateways.networking.istio.io</code></td>
+<td dir="ltr">List Istio Gateways</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get pods -n istio-system</code></td>
+<td dir="ltr">Inspect Pods in the Istio Control Plane namespace</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i create istios.sailoperator.io</code></td>
+<td dir="ltr">Check permission to create an Istio instance</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i create virtualservices.networking.istio.io</code></td>
+<td dir="ltr">Check permission to create VirtualServices</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc api-resources --api-group<span class="token operator">=</span>networking.istio.io
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">The existence of Istio resource types doesn't necessarily mean that an active Service Mesh is running.</p></div><div class="el-p"><p dir="auto">Although certain Istio resources could be created within the Developer Sandbox, no active Istio instance was confirmed, and permission to provision one was restricted.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Working with YAML Files" dir="auto" class="heading" id="Working_with_YAML_Files_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Working with YAML Files</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc apply -f &lt;file&gt;.yaml</code></td>
+<td dir="ltr">Create or update resources</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc apply -f &lt;directory&gt;/</code></td>
+<td dir="ltr">Apply configuration files from a directory</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc delete -f &lt;file&gt;.yaml</code></td>
+<td dir="ltr">Delete resources defined in a configuration file</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get &lt;resource&gt; &lt;name&gt; -o yaml</code></td>
+<td dir="ltr">Display a resource's current API representation</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc edit &lt;resource&gt; &lt;name&gt;</code></td>
+<td dir="ltr">Edit an existing resource directly</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc diff -f &lt;file&gt;.yaml</code></td>
+<td dir="ltr">Preview differences between local and existing configuration</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc apply -f &lt;file&gt;.yaml --dry-run=server</code></td>
+<td dir="ltr">Validate configuration through the API Server without persisting it</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc apply <span class="token parameter variable">-f</span> deployment.yaml
+oc apply <span class="token parameter variable">-f</span> service.yaml
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">The configuration describes the desired state of the resources. Kubernetes receives the configuration through the API Server, and its controllers work towards maintaining that state.</p></div><div class="el-p"><p dir="auto">Local YAML files are not continuously monitored by Kubernetes.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Permissions &amp; Access Control" dir="auto" class="heading" id="Permissions_&amp;_Access_Control_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Permissions &amp; Access Control</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc whoami</code></td>
+<td dir="ltr">Display the authenticated user</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i --list</code></td>
+<td dir="ltr">List authorization rules within the current namespace</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i create deployments</code></td>
+<td dir="ltr">Check permission to create Deployments</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i delete pods</code></td>
+<td dir="ltr">Check permission to delete Pods</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i list secrets</code></td>
+<td dir="ltr">Check permission to list Secrets</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i create operatorgroups</code></td>
+<td dir="ltr">Check permission to create OperatorGroups</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc auth can-i list catalogsources --all-namespaces</code></td>
+<td dir="ltr">Check cluster-wide access to Operator catalogs</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get roles</code></td>
+<td dir="ltr">List Roles</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get rolebindings</code></td>
+<td dir="ltr">List RoleBindings</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc auth can-i create operatorgroups
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">Expected result within the Developer Sandbox:</p></div><div class="el-pre"><pre class="language-text"><code class="language-text is-loaded" data-line="0">no
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">OpenShift uses <strong>Role-Based Access Control (RBAC)</strong> to determine which actions a user is authorized to perform.</p></div><div class="el-p"><p dir="auto">A resource type being available doesn't necessarily mean that the authenticated user has permission to create or manage it.</p></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Getting Help" dir="auto" class="heading" id="Getting_Help_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Getting Help</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Command</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>oc --help</code></td>
+<td dir="ltr">Display available commands</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc get --help</code></td>
+<td dir="ltr">Display help for the <code>get</code> command</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc adm --help</code></td>
+<td dir="ltr">Display administrative commands</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc expose --help</code></td>
+<td dir="ltr">Display help for exposing resources</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc explain deployment</code></td>
+<td dir="ltr">Explain the Deployment resource</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc explain deployment.spec</code></td>
+<td dir="ltr">Explain Deployment configuration fields</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc explain route.spec</code></td>
+<td dir="ltr">Explain OpenShift Route configuration</td>
+</tr>
+<tr>
+<td dir="ltr"><code>oc api-resources</code></td>
+<td dir="ltr">Discover available resource types</td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Example:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc explain route.spec
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-p"><p dir="auto">The <code>explain</code> command provides documentation about resource definitions directly from the command line, making it useful when writing YAML configurations.</p></div><div class="el-hr"><hr></div><div class="el-h1"><h1 data-heading="Quick OpenShift Troubleshooting" dir="auto" class="heading" id="Quick_OpenShift_Troubleshooting_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Quick OpenShift Troubleshooting</h1></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Question</th>
+<th dir="ltr">Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Which user am I authenticated as?</td>
+<td dir="ltr"><code>oc whoami</code></td>
+</tr>
+<tr>
+<td dir="ltr">Which cluster am I connected to?</td>
+<td dir="ltr"><code>oc whoami --show-server</code></td>
+</tr>
+<tr>
+<td dir="ltr">Which project am I working in?</td>
+<td dir="ltr"><code>oc project</code></td>
+</tr>
+<tr>
+<td dir="ltr">What resources are running?</td>
+<td dir="ltr"><code>oc get all</code></td>
+</tr>
+<tr>
+<td dir="ltr">Why isn't a Pod running?</td>
+<td dir="ltr"><code>oc describe pod &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td dir="ltr">Why did a container crash?</td>
+<td dir="ltr"><code>oc logs &lt;pod-name&gt; --previous</code></td>
+</tr>
+<tr>
+<td dir="ltr">What events have occurred?</td>
+<td dir="ltr"><code>oc get events</code></td>
+</tr>
+<tr>
+<td dir="ltr">What is the application outputting?</td>
+<td dir="ltr"><code>oc logs &lt;pod-name&gt;</code></td>
+</tr>
+<tr>
+<td dir="ltr">How do I access a container?</td>
+<td dir="ltr"><code>oc rsh &lt;pod-name&gt;</code></td>
+</tr>
+<tr>
+<td dir="ltr">How do I restart the application?</td>
+<td dir="ltr"><code>oc rollout restart deployment/app-one</code></td>
+</tr>
+<tr>
+<td dir="ltr">Where can I access the application?</td>
+<td dir="ltr"><code>oc get routes</code></td>
+</tr>
+<tr>
+<td dir="ltr">How much CPU and memory is being used?</td>
+<td dir="ltr"><code>oc adm top pods</code></td>
+</tr>
+<tr>
+<td dir="ltr">What resource restrictions exist?</td>
+<td dir="ltr"><code>oc describe resourcequota</code></td>
+</tr>
+<tr>
+<td dir="ltr">What resource defaults are configured?</td>
+<td dir="ltr"><code>oc describe limitrange</code></td>
+</tr>
+<tr>
+<td dir="ltr">Is autoscaling working?</td>
+<td dir="ltr"><code>oc describe hpa &lt;name&gt;</code></td>
+</tr>
+<tr>
+<td dir="ltr">Am I allowed to perform an action?</td>
+<td dir="ltr"><code>oc auth can-i &lt;verb&gt; &lt;resource&gt;</code></td>
+</tr>
+<tr>
+<td dir="ltr">Which resource types are available?</td>
+<td dir="ltr"><code>oc api-resources</code></td>
+</tr>
+<tr>
+<td dir="ltr">How do I inspect a resource's configuration?</td>
+<td dir="ltr"><code>oc get &lt;resource&gt; &lt;name&gt; -o yaml</code></td>
+</tr>
+<tr>
+<td dir="ltr">How do I learn about a configuration field?</td>
+<td dir="ltr"><code>oc explain &lt;resource&gt;.&lt;field&gt;</code></td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Useful CLI Options" dir="auto" class="heading" id="Useful_CLI_Options_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Useful CLI Options</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Option</th>
+<th dir="ltr">What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr"><code>-o wide</code></td>
+<td dir="ltr">Display additional information</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-o yaml</code></td>
+<td dir="ltr">Display resources in YAML format</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-o json</code></td>
+<td dir="ltr">Display resources in JSON format</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-A</code></td>
+<td dir="ltr">Include resources across all namespaces</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-n &lt;namespace&gt;</code></td>
+<td dir="ltr">Specify a namespace</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-f &lt;file&gt;</code></td>
+<td dir="ltr">Specify a configuration file</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-w</code></td>
+<td dir="ltr">Watch a resource for changes</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-l &lt;selector&gt;</code></td>
+<td dir="ltr">Filter resources using labels</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-c &lt;container&gt;</code></td>
+<td dir="ltr">Specify a container within a Pod</td>
+</tr>
+<tr>
+<td dir="ltr"><code>-it</code></td>
+<td dir="ltr">Enable interactive terminal access</td>
+</tr>
+<tr>
+<td dir="ltr"><code>--previous</code></td>
+<td dir="ltr">Access logs from the previous container instance</td>
+</tr>
+<tr>
+<td dir="ltr"><code>--replicas=&lt;number&gt;</code></td>
+<td dir="ltr">Specify the desired replica count</td>
+</tr>
+<tr>
+<td dir="ltr"><code>--dry-run=server</code></td>
+<td dir="ltr">Process a request without persisting changes</td>
+</tr>
+<tr>
+<td dir="ltr"><code>--help</code></td>
+<td dir="ltr">Display command documentation</td>
+</tr>
+</tbody>
+</table></div><div class="el-hr"><hr></div><div class="el-h2"><h2 data-heading="Common Resource Abbreviations" dir="auto" class="heading" id="Common_Resource_Abbreviations_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Common Resource Abbreviations</h2></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Resource</th>
+<th dir="ltr">Abbreviation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Pods</td>
+<td dir="ltr"><code>po</code></td>
+</tr>
+<tr>
+<td dir="ltr">Deployments</td>
+<td dir="ltr"><code>deploy</code></td>
+</tr>
+<tr>
+<td dir="ltr">ReplicaSets</td>
+<td dir="ltr"><code>rs</code></td>
+</tr>
+<tr>
+<td dir="ltr">Services</td>
+<td dir="ltr"><code>svc</code></td>
+</tr>
+<tr>
+<td dir="ltr">Namespaces</td>
+<td dir="ltr"><code>ns</code></td>
+</tr>
+<tr>
+<td dir="ltr">ConfigMaps</td>
+<td dir="ltr"><code>cm</code></td>
+</tr>
+<tr>
+<td dir="ltr">PersistentVolumes</td>
+<td dir="ltr"><code>pv</code></td>
+</tr>
+<tr>
+<td dir="ltr">PersistentVolumeClaims</td>
+<td dir="ltr"><code>pvc</code></td>
+</tr>
+<tr>
+<td dir="ltr">HorizontalPodAutoscalers</td>
+<td dir="ltr"><code>hpa</code></td>
+</tr>
+<tr>
+<td dir="ltr">ResourceQuotas</td>
+<td dir="ltr"><code>quota</code></td>
+</tr>
+<tr>
+<td dir="ltr">CustomResourceDefinitions</td>
+<td dir="ltr"><code>crd</code></td>
+</tr>
+<tr>
+<td dir="ltr">ClusterServiceVersions</td>
+<td dir="ltr"><code>csv</code></td>
+</tr>
+<tr>
+<td dir="ltr">VirtualServices</td>
+<td dir="ltr"><code>vs</code></td>
+</tr>
+<tr>
+<td dir="ltr">DestinationRules</td>
+<td dir="ltr"><code>dr</code></td>
+</tr>
+</tbody>
+</table></div><div class="el-p"><p dir="auto">Available abbreviations can also be discovered using:</p></div><div class="el-pre"><pre class="language-shell"><code class="language-shell is-loaded" data-line="0">oc api-resources
+</code><button class="copy-code-button"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-copy"><rect x="8" y="8" width="14" height="14" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg></button></pre></div><div class="el-hr"><hr></div><div class="el-h1"><h1 data-heading="Further Reading" dir="auto" class="heading" id="Further_Reading_0"><span class="heading-collapse-indicator collapse-indicator collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></span>Further Reading</h1></div><div class="el-table" dir="ltr" style="overflow-x: auto;"><table>
+<thead>
+<tr>
+<th dir="ltr">Resource</th>
+<th dir="ltr">Documentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td dir="ltr">Red Hat OpenShift Documentation</td>
+<td dir="ltr"><a href="https://docs.redhat.com/" class="external-link is-unresolved" rel="noopener nofollow" target="_self">https://docs.redhat.com/</a></td>
+</tr>
+<tr>
+<td dir="ltr">OpenShift CLI Documentation</td>
+<td dir="ltr"><a href="https://docs.okd.io/latest/cli_reference/" class="external-link is-unresolved" rel="noopener nofollow" target="_self">https://docs.okd.io/latest/cli_reference/</a></td>
+</tr>
+<tr>
+<td dir="ltr">OKD Documentation</td>
+<td dir="ltr"><a href="https://docs.okd.io/" class="external-link is-unresolved" rel="noopener nofollow" target="_self">https://docs.okd.io/</a></td>
+</tr>
+<tr>
+<td dir="ltr">Kubernetes CLI Reference</td>
+<td dir="ltr"><a href="https://kubernetes.io/docs/reference/kubectl/" class="external-link is-unresolved" rel="noopener nofollow" target="_self">https://kubernetes.io/docs/reference/kubectl/</a></td>
+</tr>
+<tr>
+<td dir="ltr">Operator Framework</td>
+<td dir="ltr"><a href="https://operatorframework.io/" class="external-link is-unresolved" rel="noopener nofollow" target="_self">https://operatorframework.io/</a></td>
+</tr>
+<tr>
+<td dir="ltr">Operator Lifecycle Manager</td>
+<td dir="ltr"><a href="https://olm.operatorframework.io/" class="external-link is-unresolved" rel="noopener nofollow" target="_self">https://olm.operatorframework.io/</a></td>
+</tr>
+<tr>
+<td dir="ltr">Istio Documentation</td>
+<td dir="ltr"><a href="https://istio.io/latest/docs/" class="external-link is-unresolved" rel="noopener nofollow" target="_self">https://istio.io/latest/docs/</a></td>
+</tr>
+</tbody>
+</table></div><div class="el-div"><div class="callout" data-callout="tip" data-callout-fold="" data-callout-metadata=""><div class="callout-title" dir="auto"><div class="callout-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-flame"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg></div><div class="callout-title-inner">Tip</div></div><div class="callout-content">
+<p dir="auto">There's no need to memorize every command. Understanding what the resources do and knowing how to investigate them is far more valuable.</p>
+<p dir="auto">Start with <code>oc --help</code>, discover resources through <code>oc api-resources</code>, and explore configuration fields using <code>oc explain</code>.</p>
+</div></div></div><div class="footer"><div class="data-bar"></div></div></div></div></div><div id="right-content" class="leaf" style="--sidebar-width: var(--sidebar-width-right);"><div id="right-sidebar" class="sidebar"><div class="sidebar-handle"></div><div class="sidebar-topbar"><div class="topbar-content"><label class="theme-toggle-container" for="theme-toggle-input" id=""><input class="theme-toggle-input" type="checkbox" id="theme-toggle-input"><div class="toggle-background"></div></label></div><div class="clickable-icon sidebar-collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 3H3C1.89543 3 1 3.89543 1 5V19C1 20.1046 1.89543 21 3 21H21C22.1046 21 23 20.1046 23 19V5C23 3.89543 22.1046 3 21 3Z"></path><path d="M10 4V20"></path><path d="M4 7H7"></path><path d="M4 10H7"></path><path d="M4 13H7"></path></svg></div></div><div class="sidebar-content-wrapper"><div id="right-sidebar-content" class="leaf-content"><div class="graph-view-wrapper"><div class="feature-header"><div class="feature-title">Interactive Graph</div></div><div class="graph-view-placeholder">
+		<div class="graph-view-container">
+			<div class="graph-icon graph-expand" role="button" aria-label="Expand" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></div>
+			<div class="graph-icon graph-global" role="button" aria-label="Global Graph" data-tooltip-position="top"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon lucide-git-fork"><circle cx="12" cy="18" r="3"></circle><circle cx="6" cy="6" r="3"></circle><circle cx="18" cy="6" r="3"></circle><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"></path><path d="M12 12v3"></path></svg></div>
+			<canvas id="graph-canvas" class="hide" width="512px" height="512px"></canvas>
+		</div>
+		</div></div><div id="outline" class=" tree-container"><div class="feature-header"><div class="feature-title">Table Of Contents</div><button class="clickable-icon nav-action-button tree-collapse-all" aria-label="Collapse All"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg></button></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Kubernetes_-_Commands_04_0" data-path="#Kubernetes_-_Commands_04_0"><div class="tree-item-inner heading-link" heading-name="Kubernetes - Commands 04">Kubernetes - Commands 04</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Table_of_Contents_0" data-path="#Table_of_Contents_0"><div class="tree-item-inner heading-link" heading-name="Table of Contents">Table of Contents</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#OpenShift_Command_Reference_0" data-path="#OpenShift_Command_Reference_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="OpenShift Command Reference">OpenShift Command Reference</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Connecting_to_OpenShift_0" data-path="#Connecting_to_OpenShift_0"><div class="tree-item-inner heading-link" heading-name="Connecting to OpenShift">Connecting to OpenShift</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Cluster_Information_0" data-path="#Cluster_Information_0"><div class="tree-item-inner heading-link" heading-name="Cluster Information">Cluster Information</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Projects_&amp;_Namespaces_0" data-path="#Projects_&amp;_Namespaces_0"><div class="tree-item-inner heading-link" heading-name="Projects &amp; Namespaces">Projects &amp; Namespaces</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Pods_0" data-path="#Pods_0"><div class="tree-item-inner heading-link" heading-name="Pods">Pods</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Deployments_&amp;_ReplicaSets_0" data-path="#Deployments_&amp;_ReplicaSets_0"><div class="tree-item-inner heading-link" heading-name="Deployments &amp; ReplicaSets">Deployments &amp; ReplicaSets</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Services_&amp;_Routes_0" data-path="#Services_&amp;_Routes_0"><div class="tree-item-inner heading-link" heading-name="Services &amp; Routes">Services &amp; Routes</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#ConfigMaps_&amp;_Secrets_0" data-path="#ConfigMaps_&amp;_Secrets_0"><div class="tree-item-inner heading-link" heading-name="ConfigMaps &amp; Secrets">ConfigMaps &amp; Secrets</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Storage_&amp;_Volumes_0" data-path="#Storage_&amp;_Volumes_0"><div class="tree-item-inner heading-link" heading-name="Storage &amp; Volumes">Storage &amp; Volumes</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Resource_Management_&amp;_Autoscaling_0" data-path="#Resource_Management_&amp;_Autoscaling_0"><div class="tree-item-inner heading-link" heading-name="Resource Management &amp; Autoscaling">Resource Management &amp; Autoscaling</div></a><div class="tree-item-children"></div></div><div class="tree-item mod-collapsible" data-depth="2"><a class="tree-item-self is-clickable mod-collapsible" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Operators_0" data-path="#Operators_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Operators">Operators</div></a><div class="tree-item-children"><div class="tree-item" data-depth="3"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Exploring_Existing_Operators_0" data-path="#Exploring_Existing_Operators_0"><div class="tree-item-inner heading-link" heading-name="Exploring Existing Operators">Exploring Existing Operators</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Istio_&amp;_Service_Mesh_0" data-path="#Istio_&amp;_Service_Mesh_0"><div class="tree-item-inner heading-link" heading-name="Istio &amp; Service Mesh">Istio &amp; Service Mesh</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Working_with_YAML_Files_0" data-path="#Working_with_YAML_Files_0"><div class="tree-item-inner heading-link" heading-name="Working with YAML Files">Working with YAML Files</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Permissions_&amp;_Access_Control_0" data-path="#Permissions_&amp;_Access_Control_0"><div class="tree-item-inner heading-link" heading-name="Permissions &amp; Access Control">Permissions &amp; Access Control</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Getting_Help_0" data-path="#Getting_Help_0"><div class="tree-item-inner heading-link" heading-name="Getting Help">Getting Help</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item mod-collapsible" data-depth="1"><a class="tree-item-self is-clickable mod-collapsible" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Quick_OpenShift_Troubleshooting_0" data-path="#Quick_OpenShift_Troubleshooting_0"><div class="tree-item-icon collapse-icon"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon right-triangle"><path d="M3 8L12 17L21 8"></path></svg></div><div class="tree-item-inner heading-link" heading-name="Quick OpenShift Troubleshooting">Quick OpenShift Troubleshooting</div></a><div class="tree-item-children"><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Useful_CLI_Options_0" data-path="#Useful_CLI_Options_0"><div class="tree-item-inner heading-link" heading-name="Useful CLI Options">Useful CLI Options</div></a><div class="tree-item-children"></div></div><div class="tree-item" data-depth="2"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Common_Resource_Abbreviations_0" data-path="#Common_Resource_Abbreviations_0"><div class="tree-item-inner heading-link" heading-name="Common Resource Abbreviations">Common Resource Abbreviations</div></a><div class="tree-item-children"></div></div></div></div><div class="tree-item" data-depth="1"><a class="tree-item-self is-clickable" href="infrastructure/kubernetes/module-04/kubernetes-commands-04.html#Further_Reading_0" data-path="#Further_Reading_0"><div class="tree-item-inner heading-link" heading-name="Further Reading">Further Reading</div></a><div class="tree-item-children"></div></div></div></div></div><script defer="">let rs = document.querySelector("#right-sidebar"); rs.classList.toggle("is-collapsed", window.innerWidth < 768); rs.style.setProperty("--sidebar-width", localStorage.getItem("sidebar-right-width"));</script></div></div></div></div></body></html>
