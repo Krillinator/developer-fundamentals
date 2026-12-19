@@ -16,9 +16,7 @@ CMD ["python", "app.py"]
 ```
 
 **It worked!**
-
 But we haven't actually explained what any of these instructions mean.
-
 *Let's fix that!*
 
 ---
@@ -43,7 +41,7 @@ Our own image is then built **on top of it**.
 
 ```text
 python:3.13-slim
-        ↓
+        |
      Our Image
 ```
 
@@ -77,7 +75,7 @@ The instructions that follow will now use `/app` as their current directory.
 
 # COPY
 
-Next:
+Next up is:
 
 ```dockerfile
 COPY app.py .
@@ -101,13 +99,13 @@ app.py       ───────▶    /app/app.py
 
 # CMD
 
-Finally:
+Lastly, CMD:
 
 ```dockerfile
 CMD ["python", "app.py"]
 ```
 
-`CMD` tells Docker what command should run by default when a **container starts** from this image.
+This tells Docker what command should run by default when a **container starts** from this image.
 
 In our case, it's essentially:
 
@@ -180,7 +178,6 @@ FROM python:3.13-slim
 ```
 
 **Where did that Python image come from?**
-
 That's where **Docker Hub** comes in.
 
-Continue with: [[Infrastructure/Docker/module-01/Docker - Docker Hub]]
+Continue on: [[Infrastructure/Docker/module-01/Docker - Docker Hub]]

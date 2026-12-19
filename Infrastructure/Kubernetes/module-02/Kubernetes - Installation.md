@@ -20,16 +20,13 @@ icon: LiDownload
 
 ## What Are We Installing?
 
-Unlike Docker, Kubernetes isn't a single application that we simply install and start.
+Kubernetes isn't a single application that you simply install and start.
 
-For our local learning environment, we'll use two tools:
+We'll use two tools:
 - **kubectl** - the command-line tool we use to communicate with Kubernetes.
 - **kind** - creates a local Kubernetes cluster using Docker containers.
 
-This means **Docker must already be installed and running** before continuing.
-- [Kubernetes - Install Tools](https://kubernetes.io/docs/tasks/tools/)
-- [kubectl Installation](https://kubernetes.io/docs/tasks/tools/#kubectl)
-- [kind - Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/)
+This means **Docker must already be installed and running** before continuing. 
 
 > [!info]- What is kind?
 > **kind** stands for **Kubernetes IN Docker**.
@@ -40,30 +37,21 @@ This means **Docker must already be installed and running** before continuing.
 >
 > In this course, we'll use **kind** to create the Kubernetes environment that we'll practice with.
 
-> [!warning] Before You Begin
-> Your **kubectl version should be within one minor version of the Kubernetes cluster** you're connecting to.
->
-> For example, if your cluster is running **Kubernetes v1.37**, you can use:
-> - kubectl v1.36
-> - kubectl v1.37
-> - kubectl v1.38
->
-> In simple terms, **kubectl and Kubernetes shouldn't be too far apart in version**. Since `kubectl` communicates with the cluster's API Server, large version differences can introduce compatibility problems.
->
-> For this course, using a recent version of `kubectl` with the cluster created by **kind** will keep the versions compatible.
+This lesson refers from the following documented resources:
+- [Kubernetes - Install Tools](https://kubernetes.io/docs/tasks/tools/)
+- [kubectl Installation](https://kubernetes.io/docs/tasks/tools/#kubectl)
+- [kind - Quick Start](https://kind.sigs.k8s.io/docs/user/quick-start/)
 
 ---
 
 # Install Kubernetes Tools
 
-## Step 1 - Check Your System
-
-The tools we'll use are available for:
+The tools are available for:
 - macOS
 - Windows
 - Linux
 
-This document is based on the following source:
+This part is based on the following source:
 - [Install kubectl on Linux](https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/)
 - [Install kubectl on macOS](https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/)
 - [Install kubectl on Windows](https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/)
@@ -203,8 +191,6 @@ kind version
 
 # Create Your First Kubernetes Cluster
 
-## Step 4 - Check Docker
-
 Before creating our cluster, make sure Docker is running:
 
 ```bash
@@ -217,13 +203,8 @@ You can also verify that the Docker Engine is available:
 docker info
 ```
 
-> **Important**
-> kind uses Docker to create the Nodes in our local Kubernetes cluster.
-> Docker therefore needs to be running before we create the cluster.
-
----
-
-## Step 5 - Create the Cluster
+> [!IMPORTANT]- Docker Must Be Running
+> Kind uses Docker containers to create the Nodes in the local Kubernetes cluster. Make sure Docker is running before creating the cluster.
 
 Check your containers & images:
 
@@ -253,9 +234,7 @@ Copy your `127.0.0.1` address and port, add `https://`, and visit it in your bro
 
 > `https://127.0.0.1:56947`
 
-Your port will likely be different.
-
-You won't see a normal website. You're connecting directly to the **Kubernetes API Server**. 
+Your port will likely be different. This address won't result in a normal website because we're connecting directly to the **Kubernetes API Server**. 
 
 ![[api.svg|150]]
 
@@ -273,20 +252,15 @@ docker images -a
 
 If you get `<untagged>` image, do not fret, this is expected.
 
-> [!note] Why does the kind image appear as `<untagged>`?
+> [!note]- Why does the kind image appear as untagged?
 >
-> kind pins its Node image using an **image digest**, which identifies the exact image it expects. Because the image may not have the usual local `repository:tag` association, Docker can display it as `<untagged>`.
->
-> The image is still there and being used. You can confirm this with `docker ps`, which will show the familiar image name, such as `kindest/node:v1.37.0`.
-
+> kind pins its Node image using an **image digest**, which identifies the exact image it expects. Because the image may not have the usual local `repository:tag` association, Docker can display it as `<untagged>`. The image is still there and being used. Confirm this with the command: `docker ps`, which will show the familiar image name, such as `kindest/node:v1.37.0`.
 
 ---
 
 # Verify the Installation
 
-## Step 6 - Check the Cluster
-
-Now let's see whether `kubectl` can communicate with our cluster:
+Now let's see whether `kubectl` can communicate with the cluster:
 
 ```bash
 kubectl cluster-info
@@ -294,10 +268,7 @@ kubectl cluster-info
 
 If the cluster is running correctly, Kubernetes should return information about the cluster and its Control Plane.
 
----
-
-## Step 7 - Check the Nodes
-
+**Checking the Nodes**
 Remember that Kubernetes runs workloads on **Nodes**.
 
 Run:
@@ -313,8 +284,8 @@ NAME                                STATUS   ROLES
 kubernetes-practice-control-plane   Ready    control-plane
 ```
 
-> **Success**
-> If the Node reports `Ready`, our Kubernetes cluster is running.
+> [!SUCCESS] Cluster Ready
+> If the Node reports `Ready`, it is healthy and ready to run workloads.
 
 ---
 
@@ -373,6 +344,6 @@ Your local Kubernetes environment is ready.
 
 Now that we have a running Kubernetes cluster, we can start interacting with it using **kubectl**.
 
-In the next section, we'll explore some basic kubectl commands.
+In the next hands-on practice, we'll explore some basic kubectl commands.
 
-Continue on: [[Kubernetes - Hands-On kubectl Practice 02]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Hands-On kubectl Practice 02]]

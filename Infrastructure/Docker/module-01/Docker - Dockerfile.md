@@ -137,23 +137,21 @@ And there we have the complete Docker flow:
 
 ```text
 app.py
-   ↓
+   |
 Dockerfile
-   ↓
+   |
 docker build
-   ↓
+   |
 Image
-   ↓
+   |
 docker run
-   ↓
+   |
 Container
 ```
 
 > [!success] Remember
 > **Dockerfile = instructions**
->
 > **Image = packaged application**
->
 > **Container = where that image runs**
 
 ---

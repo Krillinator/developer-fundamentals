@@ -46,8 +46,9 @@ This may sound familiar from our Docker Swarm setup, and there are some similari
 Our goal is to be able to fully identify each Kubernetes Component within this diagram:
 
 ![[kubernetes-components-diagram-overview.png]]
+*Updated documentation can be found at https://kubernetes.io/docs/concepts/architecture/*
 
-**So.. the Cluster, what is it?**
+**What is a Cluster?**
 A deployment of Kubernetes is called a **cluster** or **kubernetes cluster**. 
 Note how it encompasses all the components within as well as `two sides`.
 
@@ -58,30 +59,27 @@ At a high level, a Kubernetes cluster consists of two sides:
 ![[kubernetes-cluster-control-plane-nodes-docker-swarm-simplification-diagram.png]]
 *When we talk about a **Node**, think of a machine that Kubernetes can use.*
 
-This is our **high-level view** of a Kubernetes cluster.	
-For now, think of the **Control Plane** as the part that manages and coordinates the cluster, while the **Worker Nodes** provide the machines where our workloads run.
+Note that this is our **high-level view** of the Kubernetes cluster.
+So for now, think of the **Control Plane** as the part that manages and coordinates the cluster, while the **Worker Nodes** provide the machines where our applications run. Sounds familiar?
 
-**The diagram is intentionally simplified.** 
-The Control Plane doesn't simply send containers directly to Nodes, and Nodes contain more than just our application containers.
+**Clarification: The figure above is intentionally simplified.** 
+The Control Plane doesn't simply send containers directly to Nodes, and Nodes contain more than just our application containers. This will be explained later so for now, focus on the **Control Plane** & **Workers**.
 
 We'll build on this diagram step by step, **zooming into each part** to see what's actually happening underneath.
-
-> **Control Plane manages. Worker Nodes run the workloads.**
 
 ---
 
 # Control Plane
 
-The **Control Plane** is responsible for managing the Kubernetes cluster.
-
-It makes decisions such as:
+**So, the Control Plane, what is it?**
+It is responsible for managing the Kubernetes cluster and makes decisions such as:
 - What should be running?
 - Where should it run?
 - Does the current state match the desired state?
 - Does something need to be created, replaced or changed?
 
-Sounds like a lot, doesn't it? 
-That's why we call it the **Control Plane**.
+**Sounds like a lot, doesn't it?** 
+That's why it's called the **Control Plane**.
 
 ![[kubernetes-cluster-control-plane-components-diagram.png]]
 
@@ -92,7 +90,7 @@ The Control Plane itself consists of several components:
  4. Controller Manager
  5. Cloud Controller Manager
 
-Let's look at what each one does.
+We'll be looking at what each one does.
 
 ---
 
@@ -100,14 +98,13 @@ Let's look at what each one does.
 
 ![[Infrastructure/Kubernetes/res/svg/resources/labeled/pod.svg|150]]
 
-Before we continue with our components, we need to meet something slightly different: the **Pod**.
+Before we continue with our Kubernetes components, we need to meet something slightly different: the **Pod**.
 
+**What is it?**
 A Pod isn't a Kubernetes component. It's a **Kubernetes Object**, and it's something many of these components work together to manage.
 
 > [!NOTE] So why are we covering Pods here?
-> Many of the components we're about to explore **work with Pods**, so we need to understand what a Pod is first.
->
-> We'll explore Kubernetes Objects properly in the next module.
+> Many of the components we're about to explore **work with Pods**, so we need to understand what a Pod is first. 
 
 ---
 # Pods
@@ -128,8 +125,6 @@ Let's zoom into one of our Nodes:
 A **Pod** is the smallest unit Kubernetes can create and manage. Our application containers run **inside Pods**, and those Pods run on our **Nodes**, where a component called the **kubelet** makes sure they are running as expected.
 
 Most Pods contain a single application container, but a Pod can also contain multiple containers when they need to work closely together.
-
-> **Node - Pod - Container**
 
 So when we later ask Kubernetes to run an application, we'll be working with **Pods**, not directly with individual containers.
 
@@ -162,17 +157,14 @@ kubectl get pods
 Behind the scenes, our request is sent to the API Server that handles our request.
 
 The same idea applies when we want to **change** something. 
-Requests to:
-* create, 
-* update or 
-* delete Kubernetes resources 
+Requests to manipulate Kubernetes resources via:
+* create
+* update 
+* delete 
 
 also go through the API Server.
-So don't worry too much about the terminologies here.
 
 > **Think of the API Server as the front door to Kubernetes.**
-
-Other Kubernetes components also use this API to interact with the cluster.
 
 > [!info]- Familiar with HTTP and APIs?
 > `kube-apiserver` is an actual server that exposes the **Kubernetes HTTP API**.
@@ -205,14 +197,11 @@ The name **etcd** comes from two ideas:
 So you can roughly think of **etcd** as configuration/state storage that can be distributed across multiple machines
   
 **But why does Kubernetes need it?**
-We now know that the **API Server** gives us a way to interact with Kubernetes.
-
-However, ask yourself this:
+The **API Server** gives us a way to interact with Kubernetes however, ask yourself this:
 
 > **How does Kubernetes know what exists in the cluster?**
 
 Kubernetes needs somewhere to store its cluster data. And we know that Kubernetes consist of separated components that interact with one another.
-That's where **etcd** comes in.
 
 **etcd** is a key-value store that holds the data Kubernetes uses to represent the state of the cluster.
 
@@ -270,6 +259,7 @@ They compare the **desired state** with the **actual state** and take action whe
 For example, if we want **2 Pods** running but only **1 Pods** exist, a controller can work to bring the cluster back toward the desired state.
 
 ![[kubernetes-controller-manager-missing-pod-diagram.png]]
+*Normally, application Pods run on worker Nodes. This image*
 
 > [!info]- Why is it called the Controller **Manager**?
 > Kubernetes actually has **many different controllers**, each responsible for watching a particular part of the cluster.
@@ -331,13 +321,10 @@ Read more: https://kubernetes.io/docs/concepts/architecture/#cloud-controller-ma
 **Where our Pods actually run.**
 The Control Plane manages the cluster, but what about our applications, where do they exist? 
 
-That's where **Worker Nodes** come in.
-
 ![[kubernetes-cluster-nodes-and-pods.png]]
+*Figure: Nodes represent Worker Nodes*
 
-A Worker Node is a machine responsible for running application workloads. A Kubernetes cluster can contain multiple Worker Nodes.
-
-A Node can be a **physical machine or a virtual machine (VM)**.
+A **Worker Node** is a machine responsible for running application workloads. A Kubernetes cluster can contain multiple Worker Nodes. It can be a **physical machine or a virtual machine (VM)**.
 
 In cloud environments, Worker Nodes are commonly cloud instances such as **Amazon EC2, Azure Virtual Machines or Google Compute Engine instances**. In local or on-premises environments, they can instead run on local VMs or physical servers.
 
@@ -351,7 +338,9 @@ The same general idea applies to Kubernetes:
 
 > **A Node is a machine participating in the cluster.**
 
-That machine might be physical, virtual or hosted in the cloud. Regardless of where it runs, Kubernetes treats it as a **Node in the cluster**. And that's kind of nice, because **we already know this concept**. Docker Swarm and Kubernetes are different technologies, but the idea of grouping multiple machines into a cluster and calling each participating machine a **Node** is something we've already worked with. 
+That machine might be physical, virtual or hosted in the cloud. Regardless of where it runs, Kubernetes treats it as a **Node in the cluster**. And that's kind of nice, because **we already know this concept**. 
+
+Docker Swarm and Kubernetes are different technologies, but the idea of grouping multiple machines into a cluster and calling each participating machine a **Node** is something we've already worked with. 
 We're not starting from scratch here; we're building on what we already know.
 
 [[Docker - Understanding Docker Swarm (theory)]]
@@ -429,7 +418,7 @@ Applications running across different Nodes need a way to communicate over the n
 
 **kube-proxy** is a networking component that runs on Nodes and helps implement Kubernetes **Service networking**, directing network traffic toward the appropriate Pods.
 
-For example, imagine our application has a **frontend** and a **backend** running in different Pods.
+For example, imagine the application has a **frontend** and a **backend** running in different Pods.
 
 The frontend needs to send a request to the backend, but it doesn't need to know the exact IP address of the backend Pod. Instead, it sends the request to a **Service** representing the backend.
 
@@ -474,13 +463,13 @@ From here, we can start looking more closely at the objects Kubernetes actually 
 
 ## Where Does the Control Plane Actually Run?
 
-**Ok, this one will be important later.. **
+**Ok, this one will be important later..** 
 Earlier, we learned about the Kubernetes cluster using a simplified architecture:
 
 ```text
 Kubernetes Cluster
-	 Control Plane
-	 Worker Nodes
+	 - Control Plane
+	 - Worker Nodes
 ```
 
 That view is useful because it separates their **responsibilities**: the Control Plane manages the cluster, while Worker Nodes run our application workloads.
@@ -490,13 +479,14 @@ But there's something that diagram intentionally doesn't show:
 > **The Control Plane components are programs, so they also need machines to run on.**
 
 **Why does this matter now?**
+A machine running the components that manage the cluster is called a **Control Plane Node**, while a machine responsible for running application workloads is called a **Worker Node**.
+
+**Flexibility becomes its strength**
 Kubernetes doesn't require every cluster to place these components in exactly the same way.  
 **Think about it... that gives Kubernetes flexibility, that is great!**
 
 The underlying infrastructure and the way a cluster is structured can vary greatly.
 That means the actual distribution can vary depending on how the cluster is designed!
-
-Kubernetes doesn't require every cluster to place these components in exactly the same way.
 
 For example, the Control Plane components might run together on a single machine, or they can be distributed across multiple machines in a larger setup.
 
@@ -530,4 +520,4 @@ We've already met one: the **Pod**.
 
 Next, we'll explore more objects and see how Kubernetes uses them to turn our **desired state** into reality.
 
-Continue on: [[Kubernetes - Kubernetes Objects (theory)]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Kubernetes Objects (theory)]]

@@ -4,7 +4,7 @@ icon: LiRocket
 ## Table of Contents
 
 - [[#Overview|Overview]]
-- [[#Preparing Our Application|Preparing Our Application]]
+- [[#Preparing The Application|Preparing The Application]]
 - [[#Containerizing App One|Containerizing App One]]
 - [[#Build the Image|Build the Image]]
 - [[#Test the Image|Test the Image]]
@@ -37,11 +37,11 @@ At the moment, `app-one` and `app-two` are only source code on our computer:
 
 Kubernetes hasn't been given anything it can run yet.
 
-In this module, we'll take our applications **from source code on our computer to running containers inside Pods on our Kubernetes Worker Nodes.**
+In this module, we'll take the applications **from source code on our computer to running containers inside Pods on our Kubernetes Worker Nodes.**
 
 ---
 
-# Preparing Our Application
+# Preparing The Application
 
 We know where we want `app-one` to end up: **running inside a container, inside a Pod, on our Kubernetes cluster**.
 
@@ -52,7 +52,7 @@ app-one/
 	app.py
 ```
 
-Before Kubernetes can run our application, we first need a **container image**. 
+Before Kubernetes can run the application, we first need a **container image**. 
 And to build that image, we're missing something familiar from Docker: **a Dockerfile.**
 
 ![[kubernetes-practice-02-dockerfile-directory-hierarchy.png|256]]
@@ -79,8 +79,7 @@ EXPOSE 5000
 CMD ["python", "app.py"]
 ```
 
-Most of this should be familiar from Docker. 
-We're creating an environment with Python, copying our application into it, installing Flask and telling the container how to start the application.
+Most of this should look familiar from Docker. We're using Python as our base environment, copying the application into the container, installing Flask, and specifying how the application should start.
 
 
 ---
@@ -99,7 +98,7 @@ Then build the image:
 docker build -t app-one:1.0 .
 ```
 
-The `-t` option gives our image a name (app-one) and tag (1.0).
+The `-t` option gives the image a name (app-one) and tag (1.0).
 
 Once the build finishes, verify that the image exists:
 
@@ -146,18 +145,18 @@ docker run --rm -p 5000:5000 app-one:1.0
 > The development server is convenient, but isn't designed for production-level **security, reliability, or performance**.
 > This is fine for now, we're not building a production-level application for our test.
 
+
+
 Then visit:
 
 ```text
 http://localhost:5000
 ```
 
-You should see:
-
 ![[kubernetes-docker-image-hello-from-app-one-website-result.png|472]]
 
 **Great!**
-We now know that our image can successfully run the application.
+We now know that the image can successfully run the application.
 
 Stop the container with:
 
@@ -169,15 +168,13 @@ Ctrl+C
 
 # Where Does the Image Exist?
 
-There's an important detail here.
-
 When we ran:
 
 ```bash
 docker build -t app-one:1.0 .
 ```
 
-we created the image **locally on our computer**.
+we created the image **locally on the computer**.
 Our Kubernetes cluster doesn't automatically get access to every image we build locally.
 
 Because we're using **kind**, we could load the image directly into our kind Nodes.
@@ -196,13 +193,7 @@ Remember the CoreDNS image:
 registry.k8s.io/coredns/coredns:v1.14.6
 ```
 
-That image isn't coming from someone's local Docker installation. It's stored in a **container registry**.
-
-A container registry provides a place where container images can be published and retrieved:
-
-Instead of making our Kubernetes cluster depend on the Docker images stored locally on our computer, we'll publish our application image to a registry.
-
-Kubernetes can then retrieve it when it needs to create our containers.
+That image isn't coming from someone's local Docker installation. It's stored in a **container registry**, a place where container images can be published and retrieved. By publishing the application image to a registry, Kubernetes can retrieve it whenever it needs to create a container, without relying on images stored on the local computer.
 
 ---
 
@@ -689,4 +680,4 @@ In the next hands-on exercise, you'll take **app-two** and repeat the process yo
 - Create a **Service**
 - Access the application from your computer
 
-Continue on: [[Kubernetes - Hands-On Deployment & Service Practice 04]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Hands-On Deployment & Service Practice 04]]

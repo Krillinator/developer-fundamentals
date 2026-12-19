@@ -1,5 +1,5 @@
 ---
-icon: LiTestTube2
+icon: LiTestTubeDiagonal
 ---
 # Overview
 
@@ -423,4 +423,4 @@ Just notice how all the terminologies are applied to what we've covered in the t
 
 It's finally time to cover the deployment of our applications.
 
-Continue on: [[Kubernetes - Deploying Our Applications]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Deploying Our Applications]]

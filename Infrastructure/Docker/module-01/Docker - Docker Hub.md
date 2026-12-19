@@ -27,7 +27,6 @@ $ docker run hello-world
 ```
 
 and Docker automatically downloaded `hello-world`?
-
 Docker Hub is where that image came from.
 
 ---
@@ -46,7 +45,7 @@ You'll see something like:
 
 ![[docker-hub-search-python.png|700]]
 
-> [!warning] Which Python Image?
+> [!warning]- Which Python Image?
 > Docker Hub may show several Python images:
 >
 > **python - Docker Official Image**  
@@ -54,7 +53,7 @@ You'll see something like:
 >
 > Look for the **Docker Official Image** badge when following this guide.
 
-> [!info] Docker Hardened Image vs Docker Official Image
+> [!info]- Docker Hardened Image vs Docker Official Image
 > You may notice that Docker recommends a **Hardened Image**.
 >
 > A **Docker Hardened Image (DHI)** is a security-focused version designed to reduce potential vulnerabilities. It removes unnecessary packages and components, resulting in a smaller **attack surface**.
@@ -122,9 +121,7 @@ If you found it yourself, you've just learned how to **find and select a Docker 
 
 # Find Our Image
 
-Open the Python image.
-
-You'll notice that there isn't just one version of Python.
+Open the Python image and you'll notice that there isn't just one version of Python.
 
 There are many different **tags**, such as:
 
@@ -150,7 +147,6 @@ FROM python:3.13-slim
 ```
 
 The **image** tells Docker what we want.
-
 The **tag** tells Docker which version or variant we want.
 
 > **`python:3.13-slim` = Python image using the `3.13-slim` tag.**

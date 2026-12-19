@@ -6,8 +6,6 @@ icon: ☑
 ![[quiz-test-img.jpg|361]]
 
 
-# Quiz
-
 Before moving on, test what you've learned about how **kind, Kubernetes, Deployments, ReplicaSets, Pods and Services work together**.
 
 ---
@@ -464,4 +462,4 @@ workflow we've been using so far.
 > [!NOTE]
 > You don't need to choose one and forget the other. Understanding both will help you recognize different Kubernetes workflows and know when each approach makes sense.
 
-Continue on: [[Kubernetes - Imperative vs Declarative (theory)]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Imperative vs Declarative (theory)]]

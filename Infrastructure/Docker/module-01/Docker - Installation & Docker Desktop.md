@@ -1,6 +1,28 @@
 ---
 icon: LiDownload
 ---
+
+# Table of Contents
+
+1. [[#Docker Desktop|Docker Desktop]]
+2. [[#Install Docker Desktop|Install Docker Desktop]]
+   - [[#Step 1 - Check Your System|Step 1 - Check Your System]]
+3. [[#macOS Installation|macOS Installation]]
+   - [[#Step 2 - Check Your Mac Processor|Step 2 - Check Your Mac Processor]]
+   - [[#Step 3 - Download Docker Desktop|Step 3 - Download Docker Desktop]]
+   - [[#Step 4 - Install Docker Desktop|Step 4 - Install Docker Desktop]]
+   - [[#Step 5 - Start Docker Desktop|Step 5 - Start Docker Desktop]]
+4. [[#Windows Installation|Windows Installation]]
+   - [[#Step 2 - Download Docker Desktop|Step 2 - Download Docker Desktop]]
+   - [[#Step 3 - Run the Installer|Step 3 - Run the Installer]]
+5. [[#Verify the Installation|Verify the Installation]]
+   - [[#Step 6 - Check Docker|Step 6 - Check Docker]]
+   - [[#Step 7 - Run Your First Container|Step 7 - Run Your First Container]]
+6. [[#Optional - Sign In|Optional - Sign In]]
+7. [[#Installation Complete|Installation Complete]]
+8. [[#Next Step|Next Step]]
+
+---
 # Docker Desktop
 
 ![[docker-desktop-banner.webp]]
@@ -55,7 +77,7 @@ or:
 Processor: Intel Core i7
 ```
 
-> [!tip]
+> [!tip]- Identifying Apple silicon
 > M1, M2, M3, M4 etc. are **Apple silicon**.
 >
 > Older Macs may use an **Intel processor**.
@@ -64,12 +86,9 @@ Processor: Intel Core i7
 
 ## Step 3 - Download Docker Desktop
 
-Open the official Docker installation page:
-
-[Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
+Open the official Docker installation page: [Install Docker Desktop on Mac](https://docs.docker.com/desktop/setup/install/mac-install/)
 
 Download the correct version for your Mac:
-
 - **Mac with Apple silicon**
 - **Mac with Intel chip**
 
@@ -100,17 +119,12 @@ macOS may ask for permission during the initial setup.
 Open:
 
 ```text
-Applications → Docker
+Applications -> Docker
 ```
 
 Wait for Docker Desktop to finish starting.
 
 You should see Docker running in the macOS menu bar.
-
-> [!warning]
-> Docker commands may fail while Docker Desktop is still starting.
->
-> Wait until Docker Desktop reports that Docker is running before continuing.
 
 ---
 

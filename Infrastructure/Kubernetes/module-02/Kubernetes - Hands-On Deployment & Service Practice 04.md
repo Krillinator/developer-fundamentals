@@ -532,9 +532,7 @@ service.yaml
 ---
 # 7. Find Your Service
 
-Let's verify that the Service exists.
-
-You already know how to retrieve Kubernetes resources.
+Let's verify that the Service exists. You already know how to retrieve Kubernetes resources.
 
 Figure out how to list the Services in the cluster.
 
@@ -655,4 +653,4 @@ kubectl api-resources
 
 The goal is to understand the pieces well enough that you can **find the details when you need them**.
 
-Continue on: [[Kubernetes - Knowledge Check 02]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Knowledge Check 02]]

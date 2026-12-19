@@ -5,9 +5,9 @@ icon: LiTestTube2
 
 ![[lab-image.jpg]]
 
-We've created our first local Kubernetes cluster using **kind** and started using **kubectl** to interact with it. Let's explore the environment itself.
+The first local Kubernetes cluster has been created using **kind**. Let's explore the environment itself.
 
-Here are some commands that may be useful during the lab:
+Here are some commands that will be useful during the lab:
 
 ```bash
 kubectl
@@ -25,7 +25,8 @@ kind --help
 
 You don't need to use every command, and you'll need to discover some commands yourself.
 
-> **The goal is to explore your cluster, discover Kubernetes resources using `kubectl`, and then safely remove the cluster when you're finished.**
+> [!TIP] Exercise Goal
+> Explore the cluster, discover Kubernetes resources using `kubectl`, and safely delete the cluster when you're finished.
 
 ---
 
@@ -46,6 +47,17 @@ Look through the available commands and find the command used to **display Kuber
 Once you've found it, investigate that command further using its own `--help` option.
 
 Don't worry about understanding every option. The goal is to get comfortable discovering commands without being given the exact syntax.
+
+> [!SUCCESS]- Solution
+> Display the available commands:
+> ```bash
+> kubectl --help
+> ```
+>
+> Explore the `get` command:
+> ```bash
+> kubectl get --help
+> ```
 
 ---
 
@@ -112,6 +124,25 @@ Also look at the **SHORTNAMES** column. Some Kubernetes resources have shorter n
 >
 > The service gives us a stable destination even when the Pods behind it change.
 
+> [!SUCCESS]- Solution
+> Discover the available Kubernetes resources:
+> ```bash
+> kubectl api-resources
+> ```
+>
+> Explore Nodes, Namespaces, Pods and Services:
+> ```bash
+> kubectl get nodes
+> kubectl get namespaces
+> kubectl get pods
+> kubectl get services
+> ```
+>
+> To display Pods across all namespaces:
+> ```bash
+> kubectl get pods -A
+> ```
+
 ---
 
 # 3. Find the Kubernetes Endpoint
@@ -126,7 +157,7 @@ Find its short name and use it with `kubectl get`.
 
 You should discover an endpoint belonging to Kubernetes itself, pointing toward port:
 
-```text
+``` c
 6443
 ```
 
@@ -149,13 +180,29 @@ kubectl --help
 
 Find the newer resource, check whether it has a short name, and use it to inspect the cluster.
 
+> [!SUCCESS]- Solution
+> Discover the short name for Endpoints:
+> ```bash
+> kubectl api-resources
+> ```
+>
+> Endpoints has the short name `ep`:
+> ```bash
+> kubectl get ep
+> ```
+>
+> Since Kubernetes v1.33, Endpoints is deprecated in favor of EndpointSlice.
+>
+> EndpointSlice has no built-in short name, so use its full resource name:
+> ```bash
+> kubectl get endpointslices
+> ```
+
 ---
 
 # 4. Remove the Cluster
 
-Once you've finished exploring, remove the cluster.
-
-But **don't delete the Docker container manually**.
+Once you've finished exploring, remove the cluster using `kind` rather than manually deleting its Docker containers. This ensures that the cluster and its associated resources are properly cleaned up.
 
 Remember how the cluster was created:
 
@@ -163,14 +210,7 @@ Remember how the cluster was created:
 kind create cluster --name kubernetes-practice
 ```
 
-Use `kind --help` to discover how clusters are removed.
-
-Then remove:
-
-```text
-kubernetes-practice
-```
-
+Use `kind --help` to discover how clusters are removed. Then remove: `kubernetes-practice`
 without being given the finished command.
 
 Afterward, verify the result from both perspectives.
@@ -189,108 +229,24 @@ docker ps -a
 
 The Kubernetes cluster and its Node container should now be gone.
 
----
-
-# Solution
-
-## Exploring kubectl
-
-Display kubectl's available commands:
-
-```bash
-kubectl --help
-```
-
-Get help specifically for `get`:
-
-```bash
-kubectl get --help
-```
-
-Discover the resources supported by the cluster:
-
-```bash
-kubectl api-resources
-```
-
-Inspect the Node:
-
-```bash
-kubectl get nodes
-```
-
-Inspect namespaces:
-
-```bash
-kubectl get namespaces
-```
-
-Inspect Pods across all namespaces:
-
-```bash
-kubectl get pods -A
-```
-
----
-
-## Finding Endpoints
-
-`kubectl api-resources` shows that `Endpoints` has the short name:
-
-```text
-ep
-```
-
-So we can run:
-
-```bash
-kubectl get ep
-```
-
-On Kubernetes v1.33 and later, this produces a deprecation warning telling us to use **EndpointSlice** instead.
-
-Find it in:
-
-```bash
-kubectl api-resources
-```
-
-EndpointSlice does NOT have a short name.
-You can use the full resource name:
-
-```bash
-kubectl get endpointslices
-```
-
----
-
-## Removing the Cluster
-
-Find the available kind commands:
-
-```bash
-kind --help
-```
-
-Then remove the cluster:
-
-```bash
-kind delete cluster --name kubernetes-practice
-```
-
-Verify that kind no longer has the cluster:
-
-```bash
-kind get clusters
-```
-
-Then check Docker:
-
-```bash
-docker ps -a
-```
-
-The `kubernetes-practice-control-plane` container should also be gone.
+> [!SUCCESS]- Solution
+> Discover the available kind commands:
+> ```bash
+> kind --help
+> ```
+>
+> Remove the cluster:
+> ```bash
+> kind delete cluster --name kubernetes-practice
+> ```
+>
+> Verify that the cluster and its Node container have been removed:
+> ```bash
+> kind get clusters
+> docker ps -a
+> ```
+>
+> The `kubernetes-practice-control-plane` container should now be gone.
 
 ---
 
@@ -302,4 +258,4 @@ That distinction will become increasingly important:
 
 > **Docker can see the container that kind uses as a Node, but Kubernetes and kind give us the tools for managing the Kubernetes environment built on top of it.**
 
-Continue on: [[Kubernetes - Exploring Our Kubernetes Cluster]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Exploring Our Kubernetes Cluster]]

@@ -20,22 +20,16 @@ icon: LiBook
 
 ![[undraw_server-cluster_7ugi.svg|465]]
 
-We've learned that **Kubernetes Objects** describe what we want Kubernetes to create and manage.
+We've learned that **Kubernetes Objects** describe what we want Kubernetes to create and manage. Now, we'll explore the objects responsible for running our applications, known as **workloads**.
 
-Now we'll focus on objects used to run and manage our applications, also known as **workloads**.
-
-We'll build our understanding step by step:
-1. **Pod** - runs our application
-2. **ReplicaSet** - maintains multiple Pods
-3. **Deployment** - manages ReplicaSets and updates
-
-Each solves a problem left by the one before it.
+We'll start with **Pods**, then explore how **ReplicaSets** maintain multiple Pods and how **Deployments** manage ReplicaSets and application updates.
 
 Let's start with the **Pod**.
 
 ---
-
 # Pods
+
+![[Infrastructure/Kubernetes/res/svg/resources/labeled/pod.svg|150]]
 
 Previously, we looked at Pods as part of the **architecture**. Now we're looking at them as **Kubernetes Objects**: something we can actually describe and ask Kubernetes to create.
 
@@ -69,6 +63,8 @@ Think of YAML as a way of **writing down the configuration we want Kubernetes to
 We now know that a Pod represents **one running instance of our application**.
 However, Kubernetes still needs to know what that Pod should contain.
 
+![[Infrastructure/Kubernetes/res/svg/resources/labeled/pod.svg]]
+
 When working with Kubernetes, we can describe this using a **YAML file**:
 
 ```yaml
@@ -86,13 +82,13 @@ spec:
        containerPort: 80
 ```
 
+**There's a lot going on here, let's break it down.**
 This file is essentially our **description of the Pod we want Kubernetes to create**.
 
 `kind` tells Kubernetes **what type of object we're describing**:
 	`kind: pod`
 
-`metadata` contains extra information that identifies the object. 
-Here, we're simply giving our Pod a name:
+`metadata` contains extra information that identifies the object like giving our Pod a name:
 
 ```yaml
 metadata:
@@ -110,8 +106,7 @@ spec:
 
 Remember that the `spec` AKA **specification** describes **what we want for this object**.
 
-Because this object is a **Pod**, its spec describes things such as the containers we want inside that Pod. We're simply describing **one Pod and what should run inside it**, which leaves us with an interesting limitation: What if we want three copies of this application instead of one?
-
+Because this object is a **Pod**, its specification describes things such as the containers we want inside that Pod. We're simply describing **one Pod and what should run inside it**, which leaves us with an interesting limitation: What if we want three copies of this application instead of one?
 
 ---
 
@@ -175,12 +170,13 @@ Now we're expressing a **desired number of Pods**.
 **Summary**
 A **ReplicaSet** is a Kubernetes Object whose job is to **maintain a specific number of identical Pods**.
 
+![[Infrastructure/Kubernetes/res/svg/resources/labeled/rs.svg]]
+
 So we now have an important distinction:
 
 > **Pod:** describes one application instance.  
 > **ReplicaSet:** maintains how many copies should exist.
 
-**Moving on**
 However, there's something important missing.
 We've told the ReplicaSet **how many** Pods we want...
 
@@ -218,27 +214,29 @@ spec:
           image: nginx
 ```
 
+Notice that both metadata labels and specifications appear again. Let's break them down.
 
 ---
 
 ## Labels
 
-Notice that the template also gives each Pod a label:
+So.. the template also gives each Pod a label:
 
 ```yaml
 labels:
   app: nginx
 ```
 
-We've seen labels before, but here they have an important job.
-The ReplicaSet needs a way to identify **which Pods belong to the group it should maintain**.
-	**Answer**: the Selector 
+We've seen labels before, but here they serve an important purpose. How does the ReplicaSet know **which Pods it should manage**? 
+
+Imagine a cluster running 20 Pods belonging to different applications. If the ReplicaSet is responsible for maintaining three Nginx Pods, how does it distinguish those from the other Pods? 
 
 ---
 
 ## Selector
 
-We add the selector to the ReplicaSet's `spec`:
+This is why the **Selector** is important, it allows the ReplicaSet to identify Pods with matching labels.
+This is done by adding the selector to the ReplicaSet's `spec`:
 
 ```yaml
 apiVersion: apps/v1
@@ -262,6 +260,7 @@ spec:
           image: nginx
 ```
 
+**To summarize**
 The **template** gives the Pods the label `app=nginx`, while the **selector** tells the ReplicaSet to manage Pods with `app=nginx`.
 
 So now our ReplicaSet knows:
@@ -272,7 +271,7 @@ So now our ReplicaSet knows:
 The **selector is required** for a ReplicaSet. Kubernetes needs it to know which Pods should count toward the desired number of replicas.
 
 The selector must also match the labels defined in the Pod template. 
-In our example, both use: `app=nginx`
+In our example, both use: `app=nginx`.
 This connects the Pods created from the template to the ReplicaSet that manages them.
 
 ---
@@ -330,12 +329,12 @@ For the second, Kubernetes gives us another object: the **Deployment**.
 
 # Deployments
 
-![[Infrastructure/Kubernetes/res/svg/resources/labeled/deploy.svg|150]]
+![[Infrastructure/Kubernetes/res/svg/resources/labeled/deploy.svg|153]]
 
 A **Deployment** manages how our application is deployed and updated.
 Instead of managing Pods directly, a Deployment manages **ReplicaSets**, which continue doing the job we just learned: maintaining the desired number of Pods.
 
-So our hierarchy becomes:
+So the hierarchy becomes:
 
 ![[kubernetes-deploy-replicaset-pod-diagram.png|285]]
 
@@ -379,6 +378,9 @@ The Deployment uses this information to manage a **ReplicaSet**, and the Replica
 But Deployments give us something important beyond simply keeping three Pods alive.
 They can manage **updates**.
 
+> [!NOTE] Deployments & ReplicaSets
+> When creating a Deployment, Kubernetes automatically creates and manages a ReplicaSet for you. This means you don't need to define a separate ReplicaSet in your YAML file.
+
 ---
 
 # Rolling Updates
@@ -408,6 +410,6 @@ And that's why **Deployments** are usually the object we'll work with directly w
 
 # What's Next?
 
-So far, we've learned **what Kubernetes is and how it works**. Next, we'll set up a **local Kubernetes environment** on Windows, macOS or Linux so we can start creating and running our own workloads.
+We'll set up a **local Kubernetes environment** on Windows, macOS or Linux so we can start creating and running our own workloads.
 
-Continue on: [[Kubernetes - Installation]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Installation]]

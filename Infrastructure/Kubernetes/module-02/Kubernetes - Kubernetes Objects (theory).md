@@ -17,29 +17,23 @@ icon: LiBook
 ![[undraw_file-manager_yics.svg|357]]
 
 
-Talking about Kubernetes Components is all about the management. But what are all these components we've learned actually managing?
+We've learned that **Kubernetes Components** are responsible for managing our cluster. This means that components are the software that runs and manages the Kubernetes cluster.
 
-Well, imagine we want Kubernetes to run an application. We couldn't simply say:
+**But what exactly are they managing?**
+Imagine asking Kubernetes to run an application. We couldn't simply say:
 
 > **"Run my application."**
 
-That's nowhere near enough information for Kubernetes.
+Kubernetes wouldn't know what to do with that information alone. 
+It needs to know which application to run, how many copies we want, and how everything should be configured. **Now that's a collaborative team**.
 
-Instead, let's imagine walking into a room full of people, each with a different responsibility. 
-* One coordinates, 
-* one keeps track of information,
-* another decides where things should go, 
-* and others make sure the work gets done. 
-Everyone is ready to help, but they're missing one important thing: **what exactly are we asking them to build?**
+So let's think of Kubernetes as a team where everyone has a different responsibility. Some coordinate the work, others decide where applications should run, and others make sure they keep running and restart broken containers.
 
-That's similar to our Kubernetes Components. We know **who does what**, but we still need to describe **what we actually want them to create and manage**. 
-That's **Kubernetes Objects**.
+But even with everyone ready to do their job, they still need instructions describing **what we actually want them to create and manage**.
 
-Kubernetes needs to know **what we want the cluster to look like**. 
-* What container should run? 
-* How many copies should exist? 
-* What configuration should they use? 
-* How should they be organized?
+**Kubernetes Objects** describe the desired state of our cluster, giving Kubernetes the information it needs to work toward that **state**.
+
+Put simply, **Objects describe what we want, while Components work to make it happen.**
 
 ![[kubernetes-objects-purpose-diagram.png|308]]
 
@@ -54,48 +48,36 @@ A **Pod** describes a workload we want Kubernetes to run.
 But running applications isn't the only thing we need to describe. 
 Different objects represent different parts of what we want our cluster to look like:
 
- ![[Infrastructure/Kubernetes/res/svg/resources/labeled/deploy.svg]]  **Deployment** (introduced later)
+ ![[Infrastructure/Kubernetes/res/svg/resources/labeled/deploy.svg]]  **Deployment** (module-02, later)
 
- ![[Infrastructure/Kubernetes/res/svg/resources/labeled/ns.svg]]  **Namespace**
+ ![[Infrastructure/Kubernetes/res/svg/resources/labeled/ns.svg]]  **Namespace** (focus on this for now)
 
- ![[Infrastructure/Kubernetes/res/svg/resources/labeled/cm.svg ]]  **ConfigMap** (introduced later)
+ ![[Infrastructure/Kubernetes/res/svg/resources/labeled/cm.svg ]]  **ConfigMap** (module-03)
 
- ![[Infrastructure/Kubernetes/res/svg/resources/labeled/vol.svg]]   **Volume** (introduced later)
+ ![[Infrastructure/Kubernetes/res/svg/resources/labeled/vol.svg]]   **Volume** (module-03)
 
-So when we create an object, we're essentially telling Kubernetes:
+So when we create an object, we're telling Kubernetes:
+>*"This is something I want to exist or be represented in my cluster."*
 
-> **"This is something I want to exist or be represented in my cluster."**
-
-Kubernetes stores that information and works to maintain the state we've described.
+Kubernetes stores that information and works to maintain the state we've described. 
 
 **And doesn't that sound familiar?**
 We've already learned about **desired state** and how controllers continuously work to make the actual state match it. Kubernetes Objects are how we start **describing that desired state**.
 
 ---
-## Spec and Status
 
-**What does an object actually contain?**
-Many Kubernetes Objects follow an important pattern: they describe both **what we want** and **what Kubernetes currently observes**.
+## Understanding spec and status
 
-Let's talk about **spec** and **status**.
-* The **spec** describes the object's **desired state**. 
-  It's where we tell Kubernetes what we want to happen.
-* The **status** describes the object's **current observed state**. 
-  Kubernetes updates it to reflect what is actually happening.
+Many Kubernetes Objects contain two important fields that describe what we want and what is currently happening in our cluster.
 
-For example, a **Deployment** might have a `spec` saying:
+- `spec` describes the **desired state**, or what we want Kubernetes to achieve.
+- `status` describes the **observed state**, or what Kubernetes currently sees.
 
-> **"I want 3 replicas of this application."**
+For example, a Deployment might specify that we want **3 replicas** of our application. Its status then tells us how many replicas are actually available.
 
-Its `status` might then tell us:
+Kubernetes controllers work to resolve differences between the desired and actual state, helping the cluster maintain the configuration we've requested.
 
-> **"3 replicas are currently running and available."**
-
-This gives Kubernetes something very important to compare:
-
-> **Desired State (`spec`) vs Observed State (`status`)**
-
-Not every Kubernetes Object uses `spec` and `status` in exactly this way, but it's a very common pattern that we'll see throughout Kubernetes.
+This is an important concept we'll encounter throughout Kubernetes.
 
 ![[kubernetes-objects-spec-status-diagram.png|291]]
 
@@ -116,7 +98,9 @@ They're a fundamental part of how Kubernetes uses them.
 ## Working With Objects
 
 So how do we actually create, inspect, update or delete these objects?
+How do we actually manipulate Kubernetes Objects and instruct Kubernetes on what to do?
 
+**Well..!**
 Remember the **API Server**? 
 
 ![[api.svg|150]]
@@ -138,19 +122,17 @@ kubectl get pods
 `kubectl` sends the appropriate request to the Kubernetes API on our behalf.
 It's giving us a convenient way to **talk to the API Server**.
 
+Sounds a lot like what we will need.
 
 ---
 
 ## Namespaces
 
-As a cluster grows, we may have multiple:
-* applications, 
-* projects, 
-* teams,
-* users.
+As we continue working with Kubernetes, our cluster may eventually contain many different applications and resources. Some might belong to different projects, teams, or environments, all sharing the same cluster.
 
-They may be sharing the same Kubernetes cluster. 
-Putting everything together without any organization would quickly become messy.
+But how do we keep everything organized without mixing these resources together?
+
+This is where **Namespaces** come in.
 
 ![[kubernetes-objects-without-namespace-diagram.png]]
 
@@ -176,14 +158,11 @@ but the same Pod name can exist in two different namespaces.
 
 So namespaces don't create completely separate Kubernetes clusters. They give us **logical separation inside one cluster**.
 
-
 ---
 
 ## Labels
 
 Namespaces help separate resources, but sometimes we want to **group related objects together** without separating them.
-
-That's where **Labels** come in.
 
 A label is simply a **key-value pair** attached to a Kubernetes Object.
 
@@ -224,34 +203,20 @@ And there's another nice connection here: remember the **controllers** we learne
 
 So labels tell us **how objects are grouped**, while selectors give us a way to **find that group**.
 
-
 ---
 
 # Putting It Together
 
-We've now moved from understanding **how Kubernetes itself works** to understanding the things Kubernetes actually manages.
+**Objects** describe what we want to exist in the cluster, **Namespaces** help organize them, and **Labels and Selectors** help us identify and group. 
 
-A **Kubernetes Object** represents something we want to exist in the cluster. Its **spec** describes the desired state, while its **status** describes the current state. We interact with these objects through the **Kubernetes API**, commonly using `kubectl`.
-
-**Namespaces** provide logical separation and naming scope within a cluster, while **Labels** let us attach identifying information to objects. **Label Selectors** then allow Kubernetes to find groups of objects sharing those labels.
-
-And notice how much of this connects back to the architecture we just learned: the **API Server** gives us access to these objects, **etcd** stores cluster state, and **controllers** continuously work to make the actual state match the desired state.
-
-We're no longer just looking at Kubernetes' machinery. We're starting to learn **how we actually tell that machinery what we want it to do**.
-
+The components we explored earlier work together to maintain the desired state. In other words, we're now learning how to tell Kubernetes what we want it to do.
 
 ---
 
 # What's Next?
 
-We've spent a lot of time understanding **how Kubernetes thinks and works**.
-Such as: exploring the components that make up a cluster, learning how Kubernetes represents things as **Objects**, and how concepts like **desired state, namespaces, labels and selectors** help Kubernetes organize and manage them.
+We've explored how Kubernetes works and how it organizes and manages resources. Now it's time to put that knowledge together and understand how Kubernetes actually runs applications.
 
-That's a lot of groundwork, but now it starts coming together.
-Because ultimately, we want Kubernetes to **run and manage our applications**.
+We'll start with **Pods** and work our way up to **ReplicaSets** and **Deployments**.
 
-To understand how it does that, we'll start with the simplest workload we've already encountered, the **Pod**, and build from there into: 
-1. **ReplicaSets** and 
-2. **Deployments**.
-
-Continue on: [[Kubernetes - Kubernetes Workloads (theory)]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Kubernetes Workloads (theory)]]

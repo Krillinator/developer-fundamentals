@@ -7,15 +7,15 @@ icon: LiComponent
 2. [Our Default kind Cluster](#our-default-kind-cluster)
 3. [Where is the Control Plane?](#so-where-is-the-control-plane)
 4. [Creating a Multi-Node kind Cluster](#creating-a-multi-node-kind-cluster)
-   - [Preparing Our Project](#preparing-our-project)
+	* [Preparing Our Project](#preparing-our-project)
 5. [Describing Our Cluster](#describing-our-cluster)
 6. [Creating the Multi-Node Cluster](#create-the-multi-node-cluster)
 7. [What's Running on Our Nodes?](#whats-running-on-our-nodes)
 8. [Visiting the Kubernetes API](#visit-the-kubernetes-api)
-   - [The Control Plane Address](#the-kubernetes-control-plane-address)
-   - [kubectl proxy](#kubectl-proxy)
-   - [Exploring the API](#explore-the-api)
-   - [CoreDNS](#what-about-the-coredns-address)
+	* [The Control Plane Address](#the-kubernetes-control-plane-address)
+	* [kubectl proxy](#kubectl-proxy)
+	* [Exploring the API](#explore-the-api)
+	* [CoreDNS](#what-about-the-coredns-address)
 9. [Investigating a Pod](#investigating-a-pod)
    - [Following the CoreDNS Workload](#what-is-the-pod-actually-running)
 10. [What About Our Applications?](#what-about-our-applications)
@@ -25,7 +25,6 @@ icon: LiComponent
 ![[undraw_deconstructed_izoh.svg|464]]
 
 
-**It is time to work practically**
 Now that we've created a real cluster, we can finally go back to our question from before:
 
 > **WHERE are these components actually running?**
@@ -826,4 +825,4 @@ Our applications currently exist only as **source code on our computer**.. there
 
 Next, we'll **containerize our applications, publish their images to a container registry, and finally deploy them as workloads inside Kubernetes**.
 
-Continue on: [[Kubernetes - Hands-On Cluster Exploration Practice 03]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Hands-On Cluster Exploration Practice 03]]

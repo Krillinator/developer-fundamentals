@@ -22,6 +22,7 @@ This is known as a **declarative approach**.
 
 But Kubernetes also allows us to work differently.
 
+---
 ## Imperative Commands
 
 With an **imperative command**, we tell Kubernetes directly what we want it to do.
@@ -85,15 +86,7 @@ Then we apply it:
 kubectl apply -f deployment.yaml
 ```
 
-We're essentially saying:
-
-> This is what I want the Deployment to look like. Make the cluster match it.
-
-Kubernetes determines what needs to happen.
-
-If the object doesn't exist, it can be created.
-
-If the configuration changes, the existing object can be updated.
+We define the desired state of the Deployment, and Kubernetes automatically works to match it by creating the object if it doesn't exist or updating it if the configuration changes.
 
 ```text
 Imperative
@@ -116,148 +109,121 @@ Now let's deploy the same application again, but this time **without creating a 
 
 We'll give this version a different name so it can exist alongside our current application.
 
-## 1. Create the Deployment
+## 1. Creating a Deployment
 
-We've previously used:
+Previously, we created Deployments using YAML files. This time, we'll create one directly from the terminal.
 
-```bash
-kubectl apply
-```
+Start by exploring:
 
-This time, explore:
-
-```bash
+``` shell
 kubectl create --help
 ```
 
-Find a way to create a **Deployment** directly.
+Find a way to create a Deployment named `app-imperative` using the image `ayrayen/app-two:1.0`.
 
-Your Deployment should:
+Example:
 
-- be named `app-imperative`
-- use `ayrayen/app-two:1.0`
-
-> [!SUCCESS]- Solution
->
-> ```bash
-> kubectl create deployment app-imperative \
->   --image=ayrayen/app-two:1.0
-> ```
-
----
-
-## 2. Check What Happened
-
-Use the commands you've already learned to inspect the result.
-
-> [!SUCCESS]- Solution
->
-> ```bash
-> kubectl get deployments
-> kubectl get pods
-> ```
->
-> Kubernetes created the Deployment even though we never created a `deployment.yaml` file.
-
----
-
-## 3. Scale the Deployment
-
-Our declarative Deployment specified its replicas in YAML:
-
-```yaml
-replicas: 3
+``` shell
+kubectl create deployment app-imperative \
+  --image=my-name/app-two:1.0
 ```
 
-But this Deployment doesn't have our YAML configuration.
+Notice that we created a Deployment without writing any YAML.
+
+Now that our Deployment exists, let's investigate what Kubernetes created. Use the commands we've already learned to list our Deployments, inspect their Pods, and examine the Deployment's details.
+
+You can do this:
+
+``` shell
+kubectl get deployments
+kubectl get pods
+kubectl describe deployment app-imperative
+```
+
+How many Pods were created? 
+We didn't specify a replica count, so Kubernetes used its default of **1 replica**.
+
+## Scaling
+
+Previously, we specified the number of replicas in our YAML configuration:
+
+``` yaml
+spec:
+  replicas: 3
+```
+
+But how can we change the number of replicas without modifying a YAML file?
 
 Explore:
 
-```bash
+``` shell
 kubectl scale --help
 ```
 
-Can you change `app-imperative` to **3 replicas** directly from the terminal?
+Find a way to scale `app-imperative` to **3 replicas**, then verify the result.
 
-> [!SUCCESS]- Solution
->
-> ```bash
-> kubectl scale deployment app-imperative --replicas=3
-> ```
->
-> Check the result:
->
-> ```bash
-> kubectl get pods
-> ```
+You can do this:
 
----
+``` shell
+kubectl scale deployment app-imperative --replicas=3
+kubectl get pods
+```
 
-## 4. Create a Service
+Notice how Kubernetes adjusted the number of Pods without requiring us to modify a configuration file.
 
-Our previous Service was described using `service.yaml`.
-
-This time, don't create one.
+**Moving on**
+Previously, we created Services using `service.yaml`. This time, we'll create one directly from the terminal.
 
 Explore:
 
-```bash
+``` shell
 kubectl expose --help
 ```
 
-Find a way to create a Service for `app-imperative` using port `5000`.
+Find a way to expose `app-imperative` using port `5000` and target port `5000`.
 
-> [!SUCCESS]- Solution
->
-> ```bash
-> kubectl expose deployment app-imperative \
->   --port=5000 \
->   --target-port=5000
-> ```
+You can achieve this with:
 
-Now check:
+``` shell
+kubectl expose deployment app-imperative \
+  --port=5000 \
+  --target-port=5000
+```
 
-```bash
+Verify that the Service was created:
+
+```
 kubectl get services
 ```
 
+We've now created and configured both a Deployment and a Service without writing any YAML files.
+
+---
+## Comparing the Two Approaches
+
+We've now used two different approaches to create Kubernetes resources:
+
+* ***Declarative:** We describe the desired state in configuration files and use `kubectl apply` to make Kubernetes match that state.
+  
+* **Imperative:** We directly instruct Kubernetes to perform operations using commands such as `kubectl create`, `kubectl scale`, and `kubectl expose`.
+
+Both approaches create the same types of Kubernetes objects. The difference is how we communicate what we want Kubernetes to do.
+
+**Think about it**
+Which approach would be easier if we needed to recreate the same application in another cluster?
+
+The declarative approach would be easier because we can reuse the same YAML configuration files in another cluster using `kubectl apply -f`, without having to remember and repeat every command manually.
+
+Imperative commands are useful for quick operations and experimentation, while declarative configuration makes our resources easier to reproduce, version-control, and maintain.
+
 ---
 
-# Compare the Two Approaches
+# Module-02 Finished
 
-We now have applications created using two different workflows.
+In this module, we've built the foundation needed to work with Kubernetes. We've explored how a cluster works, how Kubernetes manages resources, and how applications are deployed and exposed.
 
-### Declarative
+Understanding these concepts is important because working with Kubernetes is more than just running commands. Knowing what happens behind the scenes makes it easier to manage applications, troubleshoot problems, and understand why Kubernetes behaves the way it does.
 
-```text
-deployment.yaml
-service.yaml
+With these fundamentals in place, we can now focus on **managing, troubleshooting and scaling applications**.
 
-        ↓
-
-kubectl apply
-
-        ↓
-
-Kubernetes resources
-```
-
-### Imperative
-
-```text
-kubectl create deployment ...
-kubectl scale ...
-kubectl expose ...
-
-        ↓
-
-Kubernetes resources
-```
-
-Both approaches can result in similar Kubernetes resources.
-
-The difference is **how we described what we wanted**.
-
-With the imperative approach, we told Kubernetes which operations to perform.
-
-With the declarative approach, we stored our desired state in configuration files and let Kubernetes determine the necessary operations.
+Continue on: [[Docker - Module 03]]

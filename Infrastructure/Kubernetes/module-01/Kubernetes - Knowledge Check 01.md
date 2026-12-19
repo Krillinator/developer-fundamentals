@@ -5,10 +5,6 @@ icon: ☑
 
 ![[quiz-test-img.jpg|361]]
 
-Before moving on, test what you've learned so far.
-
-# Quiz
-
 Before moving on, test what you've learned about **Docker images, Dockerfiles and containers**.
 
 ---
@@ -203,4 +199,4 @@ What does the `FROM` instruction do?
 
 **Passing grade: 80%**
 
-Continue on: [[Infrastructure/Kubernetes/module-01/Kubernetes - Hands-On Container Practice 01]]
+Continue on: [[Infrastructure/Kubernetes/module-02/Kubernetes - Module 02]]

@@ -42,7 +42,7 @@ Docker needed the Python image before it could build our own image.
 Until now, we've been **downloading images**.
 This time, we're going to do the opposite and **upload our own**.
 
->[!note] Is Docker Hub the only registry?  
+>[!note]- Is Docker Hub the only registry?  
 >Docker images can be stored in many different container registries, including **GitHub Container Registry (GHCR)**, **Amazon ECR**, **Azure Container Registry** and others.
 >
 >We're using Docker Hub because it keeps our first registry exercise simple. The same general idea of **pushing and pulling images** applies to other registries as well.
@@ -101,7 +101,7 @@ docker tag docker-python-app:latest <username>/docker-python-app:latest
 
 Replace `<username>` with your Docker Hub username.
 
-> [!NOTE] What does `docker tag` do?
+> [!NOTE]- What does "docker tag" do?
 > `docker tag` gives an existing image **another name**.
 >
 > It does not rebuild the image or create another copy of its contents.

@@ -1,5 +1,20 @@
 ---
 icon: LiGoal
+unDraw color: "#6c63ff"
+---
+# Table of Contents
+
+1. [[#Introduction to Kubernetes & OpenShift|Introduction to Kubernetes & OpenShift]]
+2. [[#Why Kubernetes?|Why Kubernetes?]]
+3. [[#What Does Kubernetes Actually Do?|What does it do?]]
+4. [[#Beyond Kubernetes|Beyond Kubernetes]]
+5. [[#Run Kubernetes Anywhere|Flexibility]]
+6. [[#Hands-On Learning|Practice Modules]]
+7. [[#Prerequisites|Prerequisites]]
+8. [[#Learning Objectives|Learning Objectives]]
+9. [[#Course Structure|Course Structure]]
+10. [[#What's Next?|What's Next?]]
+
 ---
 # Introduction to Kubernetes & OpenShift
 
@@ -24,17 +39,19 @@ We then took those containers beyond a single Docker host and introduced **conta
 But **Docker Swarm** was only our first introduction to orchestration. 
 We're now going to explore **Kubernetes**, an open-source container orchestration platform designed to automate the deployment, scaling and management of containerized applications.
 
-Many of the problems will already feel familiar: applications need to be distributed across machines, scaled when necessary, updated without unnecessary downtime and recovered when something fails. Kubernetes gives us another way of solving these problems and introduces a much larger ecosystem around them.
+Many of the problems will feel familiar: applications need to be distributed across machines, scaled when necessary, updated without unnecessary downtime and recovered when something fails. 
+
+![[kubernetes-intro-failed-pods.png|307]]
+*Figure: An unhealthy Pod hosting a running application container.*
+
+Kubernetes gives us another way of solving these problems and introduces a much larger ecosystem around them.
 
 ---
 
 # Why Kubernetes?
 
-Containerization isn't a new idea, but the release of **Docker in 2013** played a major role in making containers much more accessible to developers.
-
-As containers became increasingly common, another problem became more important:
-
-> **How do we manage all of these containers when applications grow beyond a single machine?**
+Containerization isn't a new idea, but the release of **Docker in 2013** played a major role in making containers much more accessible to developers. As containers became increasingly common, another problem became more important: 
+*How do we manage all of these containers when applications grow beyond a single machine?* 
 
 Running a few containers manually is manageable. Running many containers across multiple machines while dealing with failures, updates, networking and scaling is a very different problem.
 
@@ -125,9 +142,7 @@ This portability is an important part of the cloud-native approach. Applications
 
 ![[undraw_fill-the-blank_n29z.svg|312]]
 
-A large part of this course will be practical.
-
-We'll use hands-on labs to apply the concepts as they're introduced rather than only reading about them. The original course also provides a **Kubernetes lab environment free of charge**, so having your own Kubernetes cluster isn't required to complete its exercises.
+A large part of this course will be practical. We'll use hands-on labs to apply the concepts as they're introduced rather than only reading about them. 
 
 Our previous Docker work will be useful here. We're not starting again from zero: concepts such as containers, images, registries, clusters, scaling, desired state and orchestration already give us a foundation for understanding what Kubernetes is doing.
 
@@ -135,61 +150,30 @@ Our previous Docker work will be useful here. We're not starting again from zero
 
 # Prerequisites
 
-The course assumes basic **computer and cloud literacy** and familiarity with core cloud concepts.
-
-Being comfortable with the **command line and basic shell commands** will also be useful because we'll interact with Kubernetes from the terminal.
-
-Our previous Docker modules already give us much of the container knowledge we'll need.
+Before getting started, there are a few things that will make the course easier to follow. 
+You don't need to be an expert in any of these areas, but having a basic understanding will help you along the way:
+- Basic knowledge of terminal and shell commands
+- Familiarity with Docker and containers *([[Docker - Start Here]])*
 
 ---
 
 # Learning Objectives
 
 After completing this course, you should be able to:
-- Understand the benefits of containers.
-- Build and run a container image.
-- Understand Kubernetes architecture.
-- Write a YAML deployment file.
-- Expose a deployment as a Service.
-- Manage applications with Kubernetes.
-- Use ReplicaSets, auto-scaling, rolling updates and service bindings.
-- Understand the benefits of OpenShift, Istio and other important cloud-native tools.
+- Build and run containers using Docker.
+- Understand how Kubernetes works.
+- Deploy and expose applications.
+- Manage application configuration and storage.
+- Scale, update, and troubleshoot applications.
+- Understand the basics of application security.
+- Explore OpenShift, Operators, and Istio.
+- Navigate documentation and continue learning independently.
 
 ---
 
 # Course Structure
 
 The course is divided into four modules. We'll begin with container fundamentals before moving into Kubernetes architecture, application management and finally the wider Kubernetes ecosystem.
-
-- **Module 1: Understanding the Benefits of Containers**
-  - Introduction to Containers
-  - Introduction to Docker
-  - Building Container Images
-  - Using Container Registries
-  - Running Containers
-
-- **Module 2: Understanding Kubernetes Architecture**
-  - Understanding Container Orchestration
-  - Understanding Kubernetes Architecture
-  - Introduction to Kubernetes Objects & Components
-  - Using Basic Kubernetes Objects
-  - Using the `kubectl` command
-  - Leveraging Kubernetes
-  - Using ReplicaSets
-
-- **Module 3: Managing Applications with Kubernetes**
-  - Using Autoscaling
-  - Understanding Rolling Updates
-  - Understanding ConfigMaps and Secrets
-  - Using Service Bindings
-
-- **Module 4: The Kubernetes Ecosystem**
-  - The Kubernetes Ecosystem
-  - Introduction to Red Hat OpenShift
-  - Red Hat OpenShift and Kubernetes
-  - Builds
-  - Operators
-  - Istio
 
 ---
 
@@ -201,12 +185,16 @@ So we'll start with the fundamental question:
 
 > **What exactly is Kubernetes, and how does it manage containerized applications?**
 
-**Module 01 - Docker Recap**
+Glossary:
+* [:LiBook:] The Book symbol are for theoretical lectures
+* [:LiTestTubeDiagonal:] The Diagonal Test Tube are for hands-on practical lectures
+
+**Module 01 - Docker Recap** (START HERE)
 1. [[Kubernetes - Understanding the Benefits of Containers (theory)]]
 2. [[Kubernetes - Hands-On Container Practice 01]]
 3. [[Kubernetes - Knowledge Check 01]]
 
-**Module 02 - The components of Kubernetes**
+**Module 02 - The Components of Kubernetes**
 1. [[Kubernetes - Module 02]]
 2. [[Kubernetes - Kubernetes Components (theory)]]
 3. [[Kubernetes - Kubernetes Objects (theory)]]
@@ -220,7 +208,46 @@ So we'll start with the fundamental question:
 11. [[Kubernetes - Knowledge Check 02]]
 12. [[Kubernetes - Imperative vs Declarative (theory)]]
 
+**Module 03 - Managing & Securing Applications in Kubernetes**
+1. [[Kubernetes - Module 03]]
+2. [[Kubernetes - Understanding Pod Management (theory)]]
+3. [[Kubernetes - Knowledge Check 04]]
+4. [[Kubernetes - Troubleshooting]]
+5. [[Kubernetes - Horizontal Pod Autoscaling]]
+6. [[Kubernetes - Knowledge Check 05]]
+7. [[Kubernetes - Hands-On Horizontal Pod Autoscaling Practice 04]]
+8. [[Kubernetes - Rolling Updates]]
+9. [[Kubernetes - Hands-On Rolling Updates Practice 05]]
+10. [[Kubernetes - Config Maps & Secrets]]
+11. [[Kubernetes - Hands-On Config Maps & Secrets Practice 06]]
+12. [[Kubernetes - Securing Secrets (theory)]]
+13. [[Kubernetes - Volumes]]
+14. [[Kubernetes - Hands-On Managing Secrets Practice 07]]
+15. [[Kubernetes - Service Binding]]
+16. [[Kubernetes - Hands-on Service Binding Practice 08]]
+17. [[Kubernetes - Knowledge Check 06]]
+
+**Module 04 - The Kubernetes Ecosystem & OpenShift**
+1. [[Kubernetes - Module 04]]
+2. [[Kubernetes - Ecosystem (theory)]]
+3. [[Kubernetes - Introduction To OpenShift (theory)]]
+4. [[Kubernetes - Kubernetes VS OpenShift (theory)]]
+5. [[Kubernetes - OpenShift Builds (theory)]]
+6. [[Kubernetes - OpenShift Operators (theory)]]
+7. [[Kubernetes - Istio (theory)]]
+8. [[Kubernetes - Hands-on OpenShift Web Console Practice 09]]
+9. [[Kubernetes - Hands-on Operators Practice 10 (optional)]]
+10. [[Kubernetes - Hands-on Istio Practice 11 (optional)]]
+11. [[Kubernetes - Knowledge Check 07]]
+12. [[Kubernetes - Summary]]
+
+**Commands**
+1. [[Kubernetes - Commands 02]]
+2. [[Kubernetes - Commands 03]]
+3. [[Kubernetes - Commands 04]]
+
 ---
 
 ### Credits 
 Icons from: https://github.com/kubernetes/community/tree/main/icons
+Banners from: https://undraw.co/

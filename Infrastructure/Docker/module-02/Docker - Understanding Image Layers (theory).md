@@ -117,10 +117,9 @@ A Docker image is **stored as separate, read-only layers**, not as one large blo
 When a container uses the image, Docker stacks those layers together so they appear as **one filesystem**.
 The layers remain separate underneath, but the container doesn't need to care about that.
 
-> [!SUMMARY]
+> [!SUMMARY]-
 > **Docker stores the image in layers. The container sees those layers as one filesystem.**
 ---
-
 
 ---
 
@@ -146,6 +145,14 @@ Only the filesystem content that differs needs to be unique.
 
 ![[docker-image-layers-caching-diagram.png]]
 
+> [!NOTE]- Figure Simplification
+> The diagram above shows `CMD` as if it were another filesystem layer.
+>
+> This is a simplification in the original diagram.
+>
+> `CMD` stores **image configuration** rather than filesystem changes, so it should not be thought of as a filesystem layer like `RUN` or `COPY`.
+
+
 In this example, both images can share the filesystem layers containing **Python, Alpine and Flask**.
 
 Their application files are different:
@@ -156,13 +163,6 @@ app2.py
 ```
 
 so the filesystem changes produced by their respective `COPY` instructions are unique to each image.
-
-> [!NOTE]
-> The diagram above shows `CMD` as if it were another filesystem layer.
->
-> This is a simplification in the original diagram.
->
-> `CMD` stores **image configuration** rather than filesystem changes, so it should not be thought of as a filesystem layer like `RUN` or `COPY`.
 
 This ability to reuse layers is one reason Docker images can be stored and transferred efficiently.
 If Docker already has a particular layer, it may be able to reuse that existing layer rather than storing or transferring the same filesystem content again.
@@ -196,7 +196,7 @@ For example, two different Python applications might use the same Python base im
 
 Only the layers containing different filesystem changes need to be unique to each image.
 
-> [!SUMMARY]
+> [!SUMMARY]-
 > **Different images can share the same layers when their filesystem data is identical.**
 
 ---
@@ -219,9 +219,7 @@ If the image layers are read-only, **where do those changes go?**
 
 # The Container's Writable Layer
 
-When Docker creates a container from an image, it adds a **writable container layer** on top of the image's read-only layers.
-
-The image layers remain unchanged, while the container stores its own filesystem changes in the writable layer.
+When Docker creates a container, it adds a **writable layer** on top of the image's **read-only layers**, allowing changes without modifying the original image.
 
 This gives us an important distinction:
 
@@ -285,7 +283,7 @@ When the application accesses `/app/config.txt`, the container sees the **modifi
 
 The original image hasn't changed. If we create another container from the same image, it still starts with the original `config.txt`.
 
-> [!SUMMARY]
+> [!SUMMARY]-
 > **Copy-on-write lets a container modify a file from the image without changing the image itself.**
 >
 > Docker keeps the original file in the read-only image layer and stores the container's modified version in its writable layer.
@@ -370,20 +368,15 @@ The Python base and Flask dependencies haven't changed. Only our application cod
 When we push the new image, Docker Hub may recognize that it **already has the unchanged layers** from our previous push.
 
 Those layers don't need to be uploaded again.
-That's what a message like this is telling us:
-
-```text
-Layer already exists
-```
+That's what a message like this is telling us: `Layer already exists`
 
 Docker can reuse the layer that's already stored in the registry instead of uploading another identical copy.
 
 > [!IMPORTANT]
 > This is different from the **build cache** we learned about earlier.
 >
-> **Build cache** avoids repeating unchanged build work on our machine.
->
-> **Registry layer reuse** avoids uploading layer content that the registry already has.
+> * **Build cache** avoids repeating unchanged build work on our machine.
+> * **Registry layer reuse** avoids uploading layer content that the registry already has.
 
 Both are possible because Docker images are made from reusable layers instead of being stored as one giant block.
 
@@ -391,17 +384,7 @@ Both are possible because Docker images are made from reusable layers instead of
 
 # What Did We Learn?
 
-A Docker image's filesystem is assembled from **read-only layers**.
-
-Instructions such as `RUN` and `COPY` can produce filesystem changes that are stored in layers.
-
-Those layers can be reused between builds, images and containers.
-
-When a container starts, Docker adds a **writable container layer** on top of the image.
-
-If the container modifies something from the image, Docker keeps that change in the container's writable layer rather than modifying the original image.
-
-This is the basic idea behind **copy-on-write**.
+A Docker image's filesystem consists of **read-only layers**, created through instructions such as `RUN` and `COPY`, which can be reused across images and containers. When a container starts, Docker adds a **writable layer** on top, where changes are stored without modifying the original image. This mechanism is known as **copy-on-write**.
 
 Most importantly:
 

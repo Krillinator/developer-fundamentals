@@ -1,18 +1,21 @@
 ---
-icon: LiTestTube2
+icon: LiTestTubeDiagonal
 ---
 # Overview
 
 ![[lab-image.jpg]]
 
-We've covered the core Docker workflow: **Dockerfiles, images, containers and registries**.
+We've covered the core Docker workflow: 
+* Dockerfiles
+* images
+* containers 
+* registries
+
 Now it's time to put those pieces together without a guided Docker walkthrough.
 
-You'll be given a small Python application. The Python side is already taken care of.
+To make these modules as straightforward as possible, you'll be given a small Python application. The Python side is already taken care of, meaning you need no prior Python knowledge for these modules.
 
-Your job is to decide how to **containerize, build and run the application**, then publish the finished image to **Docker Hub**.
-
-> **The goal is to take an application from source code to a published container image using what you've learned so far.**
+Your job is simply to decide how to **containerize, build and run the application**, then publish the finished image to **Docker Hub**.
 
 ---
 
@@ -25,9 +28,9 @@ mkdir docker-python
 cd docker-python
 ```
 
-Create the Python file.
+Create a new file somewhere on the computer and name it: `app.py`.
 
-Add the following code:
+Add the following code within the file:
 
 ```python
 print("Hello from Docker!")
@@ -35,7 +38,7 @@ print("Hello from Docker!")
 
 Save the file.
 
-You can verify that the application works with:
+You can easily verify that the application works with:
 
 ```bash
 python3 app.py
@@ -47,31 +50,25 @@ You should see:
 Hello from Docker!
 ```
 
-That's all the Python you'll need.
-
-Your project currently looks like:
+The project should now look like:
 
 ```text
 docker-python/
  app.py
 ```
 
-From here, the Docker work is yours.
-
 ---
 
-# 2. Your Task
+# 2. Dockerize
 
 Starting with only `app.py`, complete the Docker workflow we've covered so far.
 
 When you're finished, you should have:
-- Created a Dockerfile for the application.
-- Built a Docker image.
-- Named and tagged the image.
+- Created a Dockerfile.
+- Built and tagged a Docker image.
 - Verified that the image exists locally.
-- Created and ran a container from the image.
-- Verified that the application runs successfully inside the container.
-- Inspected the container after it has finished running.
+- Run and tested the application in a container.
+- Inspected the stopped container.
 - Published the image to Docker Hub.
 
 Use the following name and tag for your local image:
@@ -86,7 +83,13 @@ The application should produce:
 Hello from Docker!
 ```
 
-Try to complete the Docker portion without looking at the solution.
+The project should now look like:
+
+```text
+docker-python/
+ app.py
+ Dockerfile
+```
 
 ---
 
@@ -118,7 +121,7 @@ Then push it:
 docker push <username>/python-hello:v1
 ```
 
-Replace `<username>` with your Docker Hub username.
+> Replace `<username>` with your Docker Hub username.
 
 After the push completes, verify that the image appears in your Docker Hub repository.
 
@@ -126,23 +129,19 @@ After the push completes, verify that the image appears in your Docker Hub repos
 
 # Expected Result
 
-By the end of the lab, you should have completed the entire workflow:
-
-```text
-app.py - Dockerfile - Image - Container - Docker Hub
-```
-
 Your application should run successfully from the image, and the finished image should exist both **locally** and in a **container registry**.
 
 ---
+
+Check out the solution:
 
 > [!success]- Solution
 > Your finished project should contain:
 >
 > ```text
 > docker-python/
-> ├── app.py
-> └── Dockerfile
+>   app.py
+>   Dockerfile
 > ```
 >
 > A possible Dockerfile is:
@@ -222,12 +221,8 @@ Your application should run successfully from the image, and the finished image 
 
 ---
 
-# What Did We Practice?
+# What's next?
 
-This lab brought together the complete Docker workflow we've covered so far.
+Test your Docker Knowledge.
 
-The application itself was deliberately simple. The challenge was understanding how Docker takes that application, packages it into an image, creates containers from that image and makes the image available beyond your local machine.
-
-This gives us the foundation we need to move from **running individual containers** toward infrastructure capable of managing them.
-
-Continue on: [[Kubernetes - Module 02]]
+Continue: [[Kubernetes - Knowledge Check 01]]

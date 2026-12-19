@@ -13,9 +13,7 @@ We've already worked with Docker, so the goal here isn't to relearn how to run a
 
 Applications rarely consist of source code alone. They depend on runtimes, libraries, configuration and specific versions of software.
 
-Without containers, differences between environments can cause the classic:
-
-> "It works on my machine."
+Without containers, differences between environments can cause the classic: "It works on my machine."
 
 Containers solve much of this by packaging the application and its dependencies into a **consistent, portable environment**.
 
@@ -34,11 +32,11 @@ Containers provide **portability, consistency, isolation and efficiency** by pac
 We've already seen the core Docker workflow:
 
 ```text
-Dockerfile - Build - Image - Container
+Dockerfile --> Build --> Image --> Container
 ```
 
 The **Dockerfile** describes how the application should be packaged.
-[[Docker - Dockerfile]]
+Read more: [[Docker - Dockerfile]]
 
 The resulting **image** is the read-only package containing the application and its dependencies.
 
@@ -54,12 +52,8 @@ Running containers locally is only the beginning.
 
 Images can be stored in a **container registry**, allowing other machines and infrastructure to retrieve and run them.
 
-This portability and consistency become especially useful when we move beyond a single machine.
-
 > [!summary]
-> Containers give us a **portable, consistent and lightweight way to package and run applications**.
->
-> Docker gives us the tools to build and run them.
+> Containers give us a **portable, consistent and lightweight way to package and run applications**. Docker gives us the tools to build and run them.
 >
 > The next challenge is managing containers across infrastructure, which is where **container orchestration and Kubernetes** come in.
 
@@ -202,8 +196,4 @@ For example, a container can become less secure if it:
 
 Next, we'll revisit the **core Docker workflow** and connect the pieces we've already worked with.
 
-We'll look at how a **Dockerfile becomes an image**, how instructions such as `FROM` and `COPY` affect that image, how images are **named and tagged**, and how `docker run` turns an image into a running container.
-
-We'll also clarify how containers interact with the **host operating system** and what container isolation actually means.
-
-Continue on: [[Kubernetes - Docker Images, Dockerfiles and Containers]]
+Continue on: [[Kubernetes - Hands-On Container Practice 01]]

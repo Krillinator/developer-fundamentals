@@ -1,9 +1,6 @@
 ---
 icon: LiTerminal
 ---
-
-![[Terminal - Workflow abstract.png|200]]
-
 ### What is the Terminal?
 
 > The **Terminal** (sometimes called _command line_ or _shell_) is a way to **control your computer with text commands** instead of clicking.  

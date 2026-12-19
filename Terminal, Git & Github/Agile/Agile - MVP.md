@@ -29,11 +29,13 @@ When the **Product Owner** prioritizes stories, they ask:
 
 ![[Pasted image 20260211120339.png|150]]
 
+A minimal viable product is a tool for learning. It is an experiment to explore the value proposition with your customer. This experiment may fail and that's okay. Failure leads to knowledge and a better understanding over what the customer wants.
+
 ---
 
-## Example
+## Let's take an example
 
-Let’s say you're building a task app.
+Let’s say you're building a TODO application app. The first MVP attempt might look something like:
 
 Possible features:
 - Create task
@@ -49,13 +51,17 @@ MVP might be:
 - Delete task
 - View task list
 
-Everything else comes later.
+Everything else comes later. Right..? 
+Well not entirely. An **MVP (Minimum Viable Product)** is not necessarily the product with the fewest possible features. It is the simplest version of a product that provides enough value to its intended users and allows us to validate our assumptions.
+
+For example, if the purpose of the task app is to help users remember important deadlines, task reminders might actually be an essential MVP feature. However, if the purpose is simply to organize daily tasks, reminders could be introduced later. Moving on.
 
 **An example from the previous brainstorm** 
 might be to then mark the relevant MVP related work
 ![[Screenshot 2026-02-11 at 13.22.30.png|150]]
 
 ![[Pasted image 20260211120442.png|150]]
+
 
 
 ---
@@ -67,6 +73,15 @@ might be to then mark the relevant MVP related work
 > Improve it after feedback.
 
 That’s why MVP and backlog prioritization go hand in hand.
+
+It's made to gain a better understanding.
+* MVP is a tool for learning
+* The experiment may fail (that's ok)
+* Failure leads to understanding
+* What did we learn from it?
+* What will be done differently?
+* Should we pivot or persevere?
+
 
 ---
 ## **Next Step**
